@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('ahp_theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <title>Al Harm Printers — Digital Printing Service in Faisalabad</title>
     <meta
       name="description"
@@ -25,7 +38,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-white text-slate-900 antialiased selection:bg-[#F5B81A]/30 selection:text-[#0B1528]">
+  <body class="bg-white dark:bg-[#060d1b] text-slate-900 antialiased selection:bg-[#F5B81A]/30 selection:text-[#0B1528]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

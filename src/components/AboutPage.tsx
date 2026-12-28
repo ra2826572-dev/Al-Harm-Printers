@@ -25,7 +25,7 @@ import {
   buildWhatsAppUrl,
   getLiveShopStatus,
 } from '../data/storeData';
-import { FaisalabadMiniMap, InkSplashVisual } from './PrintVisuals';
+import { FaisalabadMiniMap } from './PrintVisuals';
 
 interface AboutPageProps {
   onRequestQuote: (serviceId?: ServiceId) => void;
@@ -77,6 +77,24 @@ const RATING_PILLARS = [
     icon: ShieldCheck,
     title: 'Trusted Local Counter',
     desc: 'Direct communication over the counter or WhatsApp with accountable finishing and trims.',
+  },
+];
+
+const CRAFT_STEPS = [
+  {
+    num: '01',
+    title: 'Pre-Press File Check',
+    desc: 'Resolution, margins, and bleed are verified before any file goes to press.',
+  },
+  {
+    num: '02',
+    title: 'Calibrated Press Run',
+    desc: 'Digital, offset, or large-format production tuned for crisp text and rich CMYK color.',
+  },
+  {
+    num: '03',
+    title: 'Finishing & Delivery',
+    desc: 'Precision trimming, lamination, and ready pickup from our Press Market counter.',
   },
 ];
 
@@ -246,37 +264,79 @@ export function AboutPage({
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-[#F3F5F8] border border-[#E5E9F0] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-center gap-6">
-              <div className="w-48 sm:w-52 shrink-0">
-                <InkSplashVisual />
+          <div className="lg:col-span-6 bg-[#F3F5F8] border border-[#E5E9F0] rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-5">
+            <div className="space-y-5">
+              {/* Crisp Studio Editorial Banner — blends CMYK ink splash seamlessly on pure white */}
+              <div className="preserve-light relative bg-white rounded-xl border border-[#E5E9F0] dark:border-white/15 overflow-hidden shadow-[0_6px_20px_rgba(10,22,43,0.06)] h-40 sm:h-44 flex items-center">
+                <div className="relative z-10 pl-5 sm:pl-6 pr-2 max-w-[58%] space-y-1.5">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B47D00]">
+                    Our Craft
+                  </p>
+                  <h3 className="preserve-light font-display font-extrabold text-xl sm:text-2xl text-[#0A162B] leading-[1.12] tracking-tight">
+                    Print · Design · Deliver
+                  </h3>
+                  <div className="flex items-center gap-1.5 pt-1" aria-hidden="true">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#00AEEF]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#EC008C]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFF200] ring-1 ring-black/15" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#111827]" />
+                  </div>
+                </div>
+
+                <div className="absolute inset-y-0 right-0 w-[56%] sm:w-[54%] pointer-events-none select-none">
+                  <img
+                    src="/assets/images/why_choose_ink_ultra.jpg"
+                    alt="Vibrant cyan, magenta, yellow and black printing ink pots splash"
+                    className="w-full h-full object-cover object-[68%_32%] block"
+                    style={{
+                      WebkitMaskImage:
+                        'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 18%, black 38%)',
+                      maskImage:
+                        'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 18%, black 38%)',
+                    }}
+                  />
+                </div>
               </div>
-              <div className="space-y-2.5 text-center sm:text-left">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Our Craft
-                </p>
-                <h3 className="font-display font-extrabold text-xl text-[#0A162B] leading-snug">
-                  Print · Design · Deliver
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  From first file check to final trim and lamination, every order follows a clear
-                  workflow so what you approve on screen matches what leaves our press.
-                </p>
-              </div>
+
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                From first file check to final trim and lamination, every order follows a clear
+                workflow so what you approve on screen matches what leaves our press.
+              </p>
+
+              {/* Compact 3-step print workflow */}
+              <ol className="space-y-3">
+                {CRAFT_STEPS.map((step) => (
+                  <li
+                    key={step.num}
+                    className="flex items-start gap-3.5 rounded-xl bg-white border border-[#E5E9F0] px-4 py-3"
+                  >
+                    <span className="w-8 h-8 rounded-lg bg-[#FFF8E6] border border-[#F5B81A]/40 text-[#B47D00] dark:text-[#F5B81A] font-display font-extrabold text-xs flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+                      {step.num}
+                    </span>
+                    <div className="min-w-0 space-y-0.5">
+                      <h4 className="font-display font-bold text-sm text-[#0A162B] leading-snug">
+                        {step.title}
+                      </h4>
+                      <p className="text-xs text-slate-600 leading-relaxed">{step.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-5 border-t border-[#DFE5EE]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-[#DFE5EE]">
               <button
                 type="button"
                 onClick={onOpenStudio}
-                className="py-3 px-4 rounded-lg bg-[#0A162B] text-white text-xs font-display font-bold uppercase tracking-wide hover:bg-[#162747] transition-colors"
+                className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-[#F5B81A] text-[#0A162B] text-xs font-display font-extrabold uppercase tracking-wide hover:bg-[#E0A30C] shadow-[0_6px_18px_rgba(245,184,26,0.25)] transition-colors whitespace-nowrap"
               >
                 Try Online Card Studio
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={onExploreProducts}
-                className="py-3 px-4 rounded-lg bg-white border border-[#CBD3DF] text-[#0A162B] text-xs font-display font-bold uppercase tracking-wide hover:border-[#F5B81A] transition-colors"
+                className="inline-flex items-center justify-center py-3 px-4 rounded-lg bg-white border border-slate-300 dark:border-white/25 text-[#0A162B] text-xs font-display font-bold uppercase tracking-wide hover:border-[#F5B81A] transition-colors whitespace-nowrap"
               >
                 Browse Print Catalog
               </button>

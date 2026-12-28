@@ -2,6 +2,8 @@ import React from 'react';
 import { ProductItem } from '../data/storeData';
 
 export const OFFICIAL_LOGO_SRC = '/assets/aistudio/image_e670f3e2.png';
+export const LOGO_LIGHT_TRANSPARENT_SRC = '/assets/images/logo_light_transparent.png';
+export const LOGO_DARK_TRANSPARENT_SRC = '/assets/images/logo_dark_transparent.png';
 
 export function BrandMark({ light = false, size = 'md' }: { light?: boolean; size?: 'sm' | 'md' | 'lg' }) {
   const heightClass =
@@ -20,11 +22,16 @@ export function BrandMark({ light = false, size = 'md' }: { light?: boolean; siz
   }
 
   return (
-    <span className="preserve-light inline-flex items-center shrink-0 select-none py-1 dark:bg-white dark:rounded-xl dark:px-2.5 dark:py-1 dark:shadow-sm transition-colors">
+    <span className="inline-flex items-center shrink-0 select-none py-1 bg-transparent">
       <img
-        src={OFFICIAL_LOGO_SRC}
+        src={LOGO_LIGHT_TRANSPARENT_SRC}
         alt="Al Harm Printers — Print, Design, Deliver"
-        className={`${heightClass} w-auto object-contain mix-blend-multiply block transition-transform duration-200 hover:scale-[1.03]`}
+        className={`${heightClass} w-auto object-contain block dark:hidden transition-transform duration-200 hover:scale-[1.03]`}
+      />
+      <img
+        src={LOGO_DARK_TRANSPARENT_SRC}
+        alt="Al Harm Printers — Print, Design, Deliver"
+        className={`${heightClass} w-auto object-contain hidden dark:block transition-transform duration-200 hover:scale-[1.03]`}
       />
     </span>
   );

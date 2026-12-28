@@ -57,7 +57,6 @@ import {
   HomeContactSection,
   PortfolioSection,
   PrintingServicesSection,
-  ReviewsSection,
   ServiceDetailsModal,
   ShowcaseService,
 } from './components/ShowcaseSections';
@@ -99,9 +98,9 @@ function loadInitialCart(): CartItem[] {
 
 function loadInitialTheme(): 'light' | 'dark' {
   try {
-    return localStorage.getItem('ahp_theme') === 'dark' ? 'dark' : 'light';
+    return localStorage.getItem('ahp_theme') === 'light' ? 'light' : 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
@@ -720,7 +719,7 @@ export default function App() {
                     onClick={() => handleSelectServiceTile(service.id)}
                     className={`group flex flex-col items-center justify-start text-center px-3 py-3 sm:py-3.5 transition-colors rounded-xl lg:rounded-none ${
                       idx < SERVICES.length - 1 ? 'lg:border-r lg:border-[#E8ECF2]' : ''
-                    } ${isActive ? 'bg-[#FFF8E6]' : 'hover:bg-[#F8FAFC]'}`}
+                    }`}
                   >
                     <span
                       className={`svc-icon-disc w-[72px] h-[72px] rounded-full flex items-center justify-center mb-2 transition-transform duration-200 group-hover:scale-105 ${
@@ -1102,10 +1101,7 @@ export default function App() {
         {/* 9. PREVIOUS WORK PORTFOLIO */}
         <PortfolioSection onGetQuote={(svcId) => openQuoteFor(svcId)} />
 
-        {/* 10. VERIFIED GOOGLE RATING & REVIEWS */}
-        <ReviewsSection />
-
-        {/* 11. CUSTOMER ENQUIRY FORM */}
+        {/* 10. CUSTOMER ENQUIRY FORM */}
         <EnquirySection onNotify={showToast} />
 
         {/* 12. CONTACT & LOCATION (Phone, WhatsApp, Address & Interactive Map) */}
