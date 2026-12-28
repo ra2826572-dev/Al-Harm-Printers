@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-press-navy: #0b1528;
+  --color-press-navy-soft: #13223d;
+  --color-press-gold: #f5b81a;
+  --color-press-gold-hover: #e0a30c;
+  --color-press-surface: #f4f6f9;
+  --color-press-border: #e4e9f1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawerIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: toastIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-modal-in,
+  .animate-drawer-in,
+  .animate-toast-in {
+    animation: none;
+  }
+}
+
+.paper-dots {
+  background-image: radial-gradient(rgba(11, 21, 40, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.hero-halftone {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* 3D Flip Cards (About Us "What We Print" showcase) */
+.flip-card {
+  perspective: 1200px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-card:focus-within .flip-card-inner,
+.flip-card[data-flipped='true'] .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flip-card-inner {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   Al Harm Printers — Dark Theme (Midnight Navy + Gold)
+   Triggered by html.dark via the header theme toggle button
+   ========================================================= */
+html.dark {
+  color-scheme: dark;
+  background-color: #060d1b;
+}
+
+html.dark body {
+  background-color: #060d1b;
+  color: #e2e8f0;
+}
+
+/* Core Light Surfaces -> Deep Navy Layers */
+html.dark .bg-white:not(.preserve-light):not(input):not(select):not(textarea) {
+  background-color: #0d192e;
+}
+
+html.dark .preserve-light.bg-white,
+html.dark .preserve-light.dark\:bg-white {
+  background-color: #ffffff;
+}
+
+html.dark header.bg-white {
+  background-color: rgba(10, 20, 38, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+html.dark .bg-\[\#FAFBFD\],
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #091326;
+}
+
+html.dark .bg-\[\#F3F5F8\],
+html.dark .bg-\[\#F2F4F8\],
+html.dark .bg-\[\#F4F6F9\] {
+  background-color: #10203a;
+}
+
+html.dark .bg-\[\#FFF8E6\] {
+  background-color: rgba(245, 184, 26, 0.14);
+}
+
+/* Borders */
+html.dark .border-\[\#E4E9F1\],
+html.dark .border-\[\#E5E9F0\],
+html.dark .border-\[\#E6EAF0\],
+html.dark .border-\[\#E8ECF2\],
+html.dark .border-\[\#EAECEF\],
+html.dark .border-\[\#F0F3F7\],
+html.dark .border-\[\#DFE5EE\],
+html.dark .border-\[\#CBD3DF\],
+html.dark .border-slate-200 {
+  border-color: #1e3152;
+}
+
+html.dark .divide-\[\#E8ECF2\] > :not(:last-child),
+html.dark .divide-\[\#ECEFF4\] > :not(:last-child),
+html.dark .divide-\[\#F0F3F7\] > :not(:last-child) {
+  border-color: #1e3152;
+}
+
+/* Typography (protect dark navy text on gold/yellow/white surfaces) */
+html.dark .text-\[\#0A162B\]:not(.bg-\[\#F5B81A\]):not(.bg-\[\#FFD74B\]):not(.preserve-light),
+html.dark .text-slate-900:not(.bg-\[\#F5B81A\]):not(.bg-\[\#FFD74B\]):not(.preserve-light) {
+  color: #f8fafc;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-\[\#4B5563\] {
+  color: #cbd5e1;
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+/* Hover states on light surfaces */
+html.dark .hover\:bg-\[\#F3F5F8\]:hover,
+html.dark .hover\:bg-\[\#F7F9FC\]:hover,
+html.dark .hover\:bg-\[\#F8FAFC\]:hover,
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #16294a;
+}
+
+html.dark .hover\:text-\[\#0A162B\]:hover {
+  color: #f5b81a;
+}
+
+/* Form controls inside dark surfaces */
+html.dark input:not(.preserve-light),
+html.dark textarea:not(.preserve-light),
+html.dark select:not(.preserve-light) {
+  background-color: #091326;
+  color: #f8fafc;
+  border-color: #24395e;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b;
+}
+
+/* Keep newsletter input & payment chips crisp light */
+html.dark footer form input {
+  background-color: #ffffff;
+  color: #0a162b;
+  border-color: transparent;
+}
+
+html.dark footer form input::placeholder {
+  color: #94a3b8;
+}
+
+html.dark footer .bg-white.font-extrabold {
+  background-color: #ffffff;
+}
+
+html.dark footer .text-\[\#0A162B\].bg-white {
+  color: #0a162b;
+}
+
+/* Keep dark navy rings/shadows refined */
+html.dark .ring-\[\#F1F4F8\] {
+  --tw-ring-color: #16294a;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.16);
+}
+
+html.dark .text-red-600 {
+  color: #f87171;
+}
+
+html.dark .text-emerald-700 {
+  color: #34d399;
+}
+
+/* Ensure ORDER NOW + cart icon border stays crisp gold */
+html.dark .hover\:bg-\[\#0A162B\]:hover {
+  background-color: #f5b81a;
+  color: #0a162b;
+}
+
+html.dark .bg-\[\#0A162B\].text-white,
+html.dark .bg-\[\#050E22\].text-white {
+  border: 1px solid #1e3152;
+}
+
+/* Service circular icons remain bright white discs in dark mode */
+html.dark .svc-icon-disc {
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* Protect yellow/gold buttons text */
+html.dark .bg-\[\#F5B81A\],
+html.dark .bg-\[\#FFD74B\] {
+  color: #0a162b !important;
+}
+
+/* Smooth transition for theme switching */
+body,
+header,
+section,
+article,
+footer {
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+

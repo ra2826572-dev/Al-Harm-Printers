@@ -1,0 +1,6 @@
+{
+  "name": "Al Harm Printers",
+  "description": "Digital printing service in Press Market, Aminpur Bazar, Clock Tower, Faisalabad — business cards, flyers, brochures, posters, flex banners, and stickers with onsite service and online ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
