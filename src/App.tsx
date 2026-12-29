@@ -8,7 +8,6 @@ import {
   Facebook,
   Gift,
   LayoutGrid,
-  Mail,
   MapPin,
   Menu,
   MessageCircle,
@@ -19,7 +18,6 @@ import {
   Search,
   ShieldCheck,
   ShoppingCart,
-  Store,
   Sun,
   Tag,
   Truck,
@@ -35,7 +33,6 @@ import {
   ServiceId,
   buildWhatsAppUrl,
   formatPKR,
-  getLiveShopStatus,
 } from './data/storeData';
 import {
   BrandMark,
@@ -58,6 +55,7 @@ import {
   ServiceDetailsModal,
   ShowcaseService,
 } from './components/ShowcaseSections';
+import { IntroSplash } from './components/IntroSplash';
 import { handleSpotlightMove, useScrollReveals } from './utils/motion';
 
 const SERVICE_ICON_IMAGES: Record<ServiceId, string> = {
@@ -126,13 +124,32 @@ export default function App() {
   const [shopInfoTab, setShopInfoTab] = useState<'overview' | 'hours'>('overview');
   const [selectedShowcaseService, setSelectedShowcaseService] = useState<ShowcaseService | null>(null);
 
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'error' | 'success'>('idle');
   const [toast, setToast] = useState<string | null>(null);
-  const [liveStatus, setLiveStatus] = useState(() => getLiveShopStatus());
+  const [introPhase, setIntroPhase] = useState<'playing' | 'exiting' | 'done'>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return 'done';
+    }
+    return 'playing';
+  });
   const navRef = useRef<HTMLDivElement>(null);
 
   useScrollReveals(activePage);
+
+  useEffect(() => {
+    if (introPhase !== 'playing') return;
+    const exitTimer = window.setTimeout(() => setIntroPhase('exiting'), 1200);
+    return () => window.clearTimeout(exitTimer);
+  }, [introPhase]);
+
+  useEffect(() => {
+    if (introPhase !== 'exiting') return;
+    const doneTimer = window.setTimeout(() => setIntroPhase('done'), 580);
+    return () => window.clearTimeout(doneTimer);
+  }, [introPhase]);
+
+  const handleSkipIntro = () => {
+    setIntroPhase((prev) => (prev === 'playing' ? 'exiting' : prev));
+  };
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -150,11 +167,6 @@ export default function App() {
       // Ignore quota errors
     }
   }, [cart]);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setLiveStatus(getLiveShopStatus()), 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -276,27 +288,11 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = newsletterEmail.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setNewsletterStatus('error');
-      return;
-    }
-    setNewsletterStatus('success');
-    try {
-      localStorage.setItem('ahp_newsletter_email', trimmed);
-    } catch {
-      // Ignore storage errors
-    }
-    setNewsletterEmail('');
-    showToast('Subscribed to Al Harm Printers updates');
-  };
-
   const activeService = SERVICES.find((s) => s.id === activeServiceId) ?? null;
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col">
+      <IntroSplash phase={introPhase} onSkip={handleSkipIntro} />
       {/* 1. EXACT WHITE MAIN NAVIGATION BAR (No top bar above, matching close-up screenshot) */}
       <header
         ref={navRef}
@@ -587,7 +583,12 @@ export default function App() {
           <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left Copy Block */}
-              <div className="lg:col-span-6 space-y-5 text-white">
+              <div
+                key={introPhase === 'playing' ? 'hero-waiting' : 'hero-revealed'}
+                className={`lg:col-span-6 space-y-5 text-white ${
+                  introPhase === 'playing' ? 'opacity-0' : ''
+                }`}
+              >
                 <h1
                   className="hero-reveal hero-reveal-1 font-display font-extrabold uppercase tracking-tight leading-[1.02]"
                   style={{ fontSize: 'clamp(2.4rem, 4.3vw, 3.85rem)' }}
@@ -1111,63 +1112,18 @@ export default function App() {
         )}
       </main>
 
-      {/* 8. EXACT FRAMED DARK NAVY NEWSLETTER + FOOTER CARD */}
-      <footer id="footer-contact" className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-3 pb-6">
+      {/* 8. SLIM FRAMED DARK NAVY FOOTER */}
+      <footer id="footer-contact" className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-2 pb-6">
         <div className="bg-[#0A162B] text-white rounded-2xl overflow-hidden shadow-lg">
-          {/* Newsletter Top Strip */}
-          <div className="px-6 py-5 sm:px-8 border-b border-white/10 bg-[#101F3B]/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <Mail className="w-8 h-8 text-[#F5B81A] shrink-0" strokeWidth={1.6} />
-              <div>
-                <h2 className="font-display font-bold text-sm sm:text-base uppercase tracking-wide text-white">
-                  STAY UPDATED WITH OUR LATEST OFFERS!
-                </h2>
-                <p className="text-xs text-slate-300">
-                  Subscribe to our newsletter and never miss an offer.
-                </p>
-              </div>
-            </div>
-
-            <div className="w-full lg:w-auto lg:min-w-[430px]">
-              <form onSubmit={handleNewsletterSubmit} className="flex rounded-md overflow-hidden" noValidate>
-                <input
-                  type="email"
-                  value={newsletterEmail}
-                  onChange={(e) => {
-                    setNewsletterEmail(e.target.value);
-                    if (newsletterStatus !== 'idle') setNewsletterStatus('idle');
-                  }}
-                  placeholder="Enter your email address"
-                  aria-label="Enter your email address"
-                  className="flex-1 px-4 py-2.5 bg-white text-[#0A162B] text-xs placeholder:text-slate-400 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="btn-sheen px-6 py-2.5 bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] whitespace-nowrap shrink-0"
-                >
-                  SUBSCRIBE
-                </button>
-              </form>
-              {newsletterStatus === 'error' && (
-                <p className="text-[11px] text-amber-300 mt-1.5">Please enter a valid email address.</p>
-              )}
-              {newsletterStatus === 'success' && (
-                <p className="text-[11px] text-emerald-300 mt-1.5">Subscribed! Thank you for joining.</p>
-              )}
-            </div>
-          </div>
-
-          {/* 5-Column Footer Body */}
-          <div className="px-6 py-9 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-xs">
+          <div className="px-6 py-7 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-7 text-xs">
             {/* Brand Column */}
-            <div className="lg:col-span-3 space-y-3.5">
+            <div className="lg:col-span-4 space-y-3">
               <BrandMark light />
-              <p className="text-slate-300 leading-relaxed max-w-[230px]">
-                Your one-stop solution for all printing needs in Faisalabad. Rated{' '}
-                <strong className="text-[#F5B81A] tabular-nums">5.0 ({BUSINESS.reviewCount})</strong>{' '}
-                for print quality you can trust.
+              <p className="text-slate-300 leading-relaxed max-w-[260px]">
+                Digital, offset &amp; large-format printing in Faisalabad. Rated{' '}
+                <strong className="text-[#F5B81A] tabular-nums">5.0 ({BUSINESS.reviewCount})</strong>.
               </p>
-              <div className="flex items-center gap-2 pt-1">
+              <div className="flex items-center gap-2 pt-0.5">
                 <a
                   href={BUSINESS.facebookUrl}
                   target="_blank"
@@ -1207,67 +1163,39 @@ export default function App() {
 
             {/* Quick Links */}
             <div className="lg:col-span-2">
-              <h3 className="font-display font-bold text-[11px] uppercase tracking-wider text-[#F5B81A] mb-3">
+              <h3 className="font-display font-bold text-[11px] uppercase tracking-wider text-[#F5B81A] mb-2.5">
                 QUICK LINKS
               </h3>
               <ul className="space-y-1.5 text-slate-300">
                 <li><button type="button" onClick={() => { setActivePage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white">Home</button></li>
                 <li><button type="button" onClick={goToAbout} className="hover:text-white">About Us</button></li>
-                <li><button type="button" onClick={() => scrollTo('all-printing-services')} className="hover:text-white">Printing Services</button></li>
-                <li><button type="button" onClick={() => scrollTo('portfolio')} className="hover:text-white">Portfolio</button></li>
-                <li><button type="button" onClick={() => scrollTo('reviews')} className="hover:text-white">Reviews</button></li>
+                <li><button type="button" onClick={() => scrollTo('all-printing-services')} className="hover:text-white">Services</button></li>
                 <li><button type="button" onClick={() => scrollTo('products')} className="hover:text-white">Products</button></li>
                 <li><button type="button" onClick={() => goToPage('offers')} className="hover:text-white">Offers</button></li>
-                <li><button type="button" onClick={() => setStudioOpen(true)} className="hover:text-white">Design Online</button></li>
                 <li><button type="button" onClick={() => goToPage('contact')} className="hover:text-white">Contact Us</button></li>
               </ul>
             </div>
 
-            {/* Our Services */}
-            <div className="lg:col-span-2">
-              <h3 className="font-display font-bold text-[11px] uppercase tracking-wider text-[#F5B81A] mb-3">
-                OUR SERVICES
+            {/* Info & Policies */}
+            <div className="lg:col-span-3">
+              <h3 className="font-display font-bold text-[11px] uppercase tracking-wider text-[#F5B81A] mb-2.5">
+                SUPPORT &amp; POLICIES
               </h3>
               <ul className="space-y-1.5 text-slate-300">
-                {SERVICES.map((svc) => (
-                  <li key={svc.id}>
-                    <button
-                      type="button"
-                      onClick={() => openQuoteFor(svc.id)}
-                      className="hover:text-white text-left"
-                    >
-                      {svc.title}
-                    </button>
-                  </li>
-                ))}
-                <li>
-                  <button type="button" onClick={() => openQuoteFor('banners-flex')} className="hover:text-white text-left">
-                    Large Format Printing
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Customer Service */}
-            <div className="lg:col-span-2">
-              <h3 className="font-display font-bold text-[11px] uppercase tracking-wider text-[#F5B81A] mb-3">
-                CUSTOMER SERVICE
-              </h3>
-              <ul className="space-y-1.5 text-slate-300">
+                <li><button type="button" onClick={() => setStudioOpen(true)} className="hover:text-white">Design Online</button></li>
                 <li><button type="button" onClick={() => setPolicyKey('faq')} className="hover:text-white">FAQ&apos;s</button></li>
                 <li><button type="button" onClick={() => setPolicyKey('shipping')} className="hover:text-white">Pickup &amp; Delivery</button></li>
                 <li><button type="button" onClick={() => setPolicyKey('returns')} className="hover:text-white">Return &amp; Refund</button></li>
-                <li><button type="button" onClick={() => setPolicyKey('terms')} className="hover:text-white">Terms &amp; Conditions</button></li>
-                <li><button type="button" onClick={() => setPolicyKey('privacy')} className="hover:text-white">Privacy Policy</button></li>
+                <li><button type="button" onClick={() => setPolicyKey('privacy')} className="hover:text-white">Privacy &amp; Terms</button></li>
               </ul>
             </div>
 
-            {/* Contact Us — ALL Real Al Harm Printers Details */}
+            {/* Contact Us */}
             <div className="lg:col-span-3">
-              <h3 className="font-display font-bold text-[11px] uppercase tracking-wider text-[#F5B81A] mb-3">
+              <h3 className="font-display font-bold text-[11px] uppercase tracking-wider text-[#F5B81A] mb-2.5">
                 CONTACT US
               </h3>
-              <ul className="space-y-2.5 text-slate-300">
+              <ul className="space-y-2 text-slate-300">
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 text-[#F5B81A] shrink-0 mt-0.5" />
                   <button
@@ -1275,8 +1203,7 @@ export default function App() {
                     onClick={() => openShopInfo('overview')}
                     className="text-left hover:text-white leading-snug"
                   >
-                    {BUSINESS.fullAddress}
-                    <span className="block text-[11px] text-slate-400 mt-0.5">{BUSINESS.plusCode}</span>
+                    {BUSINESS.addressLine1}, Faisalabad
                   </button>
                 </li>
                 <li className="flex items-center gap-2">
@@ -1286,39 +1213,21 @@ export default function App() {
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Facebook className="w-4 h-4 text-[#F5B81A] shrink-0" />
-                  <a
-                    href={BUSINESS.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    facebook.com
-                  </a>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Clock className="w-4 h-4 text-[#F5B81A] shrink-0 mt-0.5" />
+                  <Clock className="w-4 h-4 text-[#F5B81A] shrink-0" />
                   <button
                     type="button"
                     onClick={() => openShopInfo('hours')}
-                    className="text-left hover:text-white leading-snug"
+                    className="text-left hover:text-white"
                   >
-                    Sat–Thu: 10 AM – 10 PM · <span className="text-[#F5B81A]">Fri: Closed</span>
-                    <span className="block text-[11px] text-slate-400 mt-0.5">
-                      {liveStatus.label} · {liveStatus.detail}
-                    </span>
+                    Sat–Thu: 10 AM – 10 PM · <span className="text-[#F5B81A]">Fri Closed</span>
                   </button>
-                </li>
-                <li className="flex items-center gap-2 text-[11px] text-slate-300">
-                  <Store className="w-4 h-4 text-[#F5B81A] shrink-0" />
-                  <span>Service options: Onsite services</span>
                 </li>
               </ul>
             </div>
           </div>
 
           {/* Bottom Copyright & Payment Chips Bar */}
-          <div className="px-6 py-3.5 sm:px-8 bg-[#060E1D] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
+          <div className="px-6 py-3 sm:px-8 bg-[#060E1D] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
             <p>© {new Date().getFullYear()} {BUSINESS.name}. All Rights Reserved.</p>
             <div className="flex items-center gap-2 flex-wrap justify-center">
               <span className="text-slate-300 mr-1">We Accept:</span>

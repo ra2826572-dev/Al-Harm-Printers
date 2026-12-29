@@ -43,7 +43,7 @@ export function HeroPressIllustration() {
       <img
         src="/assets/images/hero_printer_ultra.jpg"
         alt="Commercial digital printing press outputting full-color prints with vibrant CMYK ink splashes"
-        className="w-full h-full object-cover object-center lg:object-right block"
+        className="anim-hero-press w-full h-full object-cover object-center lg:object-right block"
         style={{
           WebkitMaskImage:
             'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 10%, rgba(0,0,0,0.85) 24%, black 38%, black 100%)',

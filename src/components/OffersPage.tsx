@@ -144,24 +144,23 @@ export function OffersPage({
           aria-hidden="true"
         />
 
-        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 pt-14 pb-24 sm:pt-16 sm:pb-28">
-          <div className="max-w-2xl space-y-5">
+        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-14 sm:pb-24">
+          <div className="max-w-2xl space-y-4">
             <p className="hero-reveal hero-reveal-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F5B81A]">
               <Gift className="w-4 h-4" />
-              Special Print Deals · Direct Press Market Rates
+              Special Print Deals · Press Market Rates
             </p>
             <h1
               className="hero-reveal hero-reveal-2 font-display font-extrabold tracking-tight leading-[1.06] text-white"
-              style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', textWrap: 'balance' }}
+              style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.2rem)', textWrap: 'balance' }}
             >
-              Save Up To <span className="text-[#F5B81A]">{maxDiscount}% Off</span> on Printing Essentials
+              Save Up To <span className="text-[#F5B81A]">{maxDiscount}% Off</span> on Printing
             </h1>
-            <p className="hero-reveal hero-reveal-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
-              Lock in discounted PKR pricing on visiting cards, flyers, brochures, posters, flex
-              banners, and value combo packs — printed fresh at 3, Press Market, Faisalabad.
+            <p className="hero-reveal hero-reveal-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-lg">
+              Discounted PKR bundles and print essentials made fresh at Press Market, Faisalabad.
             </p>
 
-            <div className="hero-reveal hero-reveal-4 flex flex-wrap items-center gap-3 pt-2">
+            <div className="hero-reveal hero-reveal-4 flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => {
@@ -170,7 +169,7 @@ export function OffersPage({
                 }}
                 className="btn-sheen group inline-flex items-center gap-2 px-7 py-3 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(245,184,26,0.3)] active:translate-y-0 transition-all duration-200 whitespace-nowrap"
               >
-                Explore Combo Packs
+                Explore Combos
                 <ArrowRight className="arrow-nudge w-4 h-4" />
               </button>
               <a
@@ -182,7 +181,7 @@ export function OffersPage({
                 className="group inline-flex items-center gap-2 px-6 py-3 rounded-md border border-white/35 bg-white/5 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 hover:border-[#F5B81A] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 text-[#F5B81A] transition-transform duration-200 group-hover:scale-110" />
-                WhatsApp Bulk Quote
+                Bulk Quote
               </a>
             </div>
           </div>
@@ -190,54 +189,37 @@ export function OffersPage({
       </section>
 
       {/* 2. FLOATING 4-PERK STRIP */}
-      <section className="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 -mt-12" data-reveal="">
-        <div className="bg-white rounded-2xl shadow-[0_14px_38px_rgba(10,22,43,0.09)] border border-[#E6EAF0] p-5 sm:p-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-4 lg:divide-x lg:divide-[#ECEFF4]">
-            <div className="group flex items-start gap-3 lg:px-3 transition-transform duration-200 hover:-translate-y-0.5">
-              <Tag className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" />
-              <div>
-                <p className="font-display font-extrabold text-sm text-[#0A162B]">Up to {maxDiscount}% Off</p>
-                <p className="text-xs text-slate-500 mt-0.5">Discounted base rates in PKR</p>
-              </div>
+      <section className="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 -mt-10" data-reveal="">
+        <div className="bg-white rounded-2xl shadow-[0_14px_38px_rgba(10,22,43,0.09)] border border-[#E6EAF0] p-4 sm:p-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:divide-x lg:divide-[#ECEFF4]">
+            <div className="group flex items-center gap-3 lg:px-3 transition-transform duration-200 hover:-translate-y-0.5">
+              <Tag className="w-5 h-5 text-[#F5B81A] shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" />
+              <p className="font-display font-extrabold text-xs sm:text-sm text-[#0A162B]">Up to {maxDiscount}% Off</p>
             </div>
-            <div className="group flex items-start gap-3 lg:px-4 transition-transform duration-200 hover:-translate-y-0.5">
-              <PenTool className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" />
-              <div>
-                <p className="font-display font-extrabold text-sm text-[#0A162B]">Free File Check</p>
-                <p className="text-xs text-slate-500 mt-0.5">Pre-press review before printing</p>
-              </div>
+            <div className="group flex items-center gap-3 lg:px-4 transition-transform duration-200 hover:-translate-y-0.5">
+              <PenTool className="w-5 h-5 text-[#F5B81A] shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" />
+              <p className="font-display font-extrabold text-xs sm:text-sm text-[#0A162B]">Free File Check</p>
             </div>
-            <div className="group flex items-start gap-3 lg:px-4 transition-transform duration-200 hover:-translate-y-0.5">
-              <Truck className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:translate-x-0.5" />
-              <div>
-                <p className="font-display font-extrabold text-sm text-[#0A162B]">Free Local Delivery</p>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  On orders above {formatPKR(BUSINESS.freeDeliveryThreshold)}
-                </p>
-              </div>
+            <div className="group flex items-center gap-3 lg:px-4 transition-transform duration-200 hover:-translate-y-0.5">
+              <Truck className="w-5 h-5 text-[#F5B81A] shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:translate-x-0.5" />
+              <p className="font-display font-extrabold text-xs sm:text-sm text-[#0A162B]">Free Delivery {formatPKR(BUSINESS.freeDeliveryThreshold)}+</p>
             </div>
-            <div className="group flex items-start gap-3 lg:px-4 transition-transform duration-200 hover:-translate-y-0.5">
-              <Package className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3" />
-              <div>
-                <p className="font-display font-extrabold text-sm text-[#0A162B]">Bulk Offset Savings</p>
-                <p className="text-xs text-slate-500 mt-0.5">Extra trade discount on large runs</p>
-              </div>
+            <div className="group flex items-center gap-3 lg:px-4 transition-transform duration-200 hover:-translate-y-0.5">
+              <Package className="w-5 h-5 text-[#F5B81A] shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3" />
+              <p className="font-display font-extrabold text-xs sm:text-sm text-[#0A162B]">Bulk Offset Savings</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* 3. VALUE COMBO BUNDLES */}
-      <section id="offers-combos" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-14">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9" data-reveal="">
+      <section id="offers-combos" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-11">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7" data-reveal="">
           <div>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B] tracking-tight">
               Ready-Made Combo Packs
             </h2>
             <span className="block w-10 h-[3px] bg-[#F5B81A] rounded-full mt-2" />
-            <p className="text-sm text-slate-600 mt-2">
-              Bundle essential print items together for lower unit rates and unified color quality.
-            </p>
           </div>
           <button
             type="button"
@@ -416,7 +398,7 @@ export function OffersPage({
                       {product.discountPercent}% OFF
                     </span>
                   </button>
-                  <div className="p-5 pb-3 space-y-1.5">
+                  <div className="p-5 pb-2 space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-display font-bold text-base text-[#0A162B] group-hover:text-[#B47D00] transition-colors">
                         {product.name}
@@ -425,9 +407,6 @@ export function OffersPage({
                         {product.turnaround}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {product.description}
-                    </p>
                   </div>
                 </div>
 

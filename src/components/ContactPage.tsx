@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import {
   BUSINESS,
-  OPENING_HOURS,
   POLICY_DOCS,
   SERVICES,
   ServiceId,
@@ -42,7 +41,7 @@ export function ContactPage({ onCopySuccess, onRequestQuote }: ContactPageProps)
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const liveStatus = getLiveShopStatus();
-  const faqItems = POLICY_DOCS.faq.sections;
+  const faqItems = POLICY_DOCS.faq.sections.slice(0, 4);
 
   const handleCopyAddress = async () => {
     try {
@@ -120,8 +119,8 @@ export function ContactPage({ onCopySuccess, onRequestQuote }: ContactPageProps)
           aria-hidden="true"
         />
 
-        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 pt-14 pb-24 sm:pt-16 sm:pb-28">
-          <div className="max-w-2xl space-y-5">
+        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-14 sm:pb-24">
+          <div className="max-w-2xl space-y-4">
             <div className="hero-reveal hero-reveal-1 flex flex-wrap items-center gap-3">
               <p className="text-xs font-bold uppercase tracking-wider text-[#F5B81A]">
                 Contact Al Harm Printers
@@ -133,19 +132,18 @@ export function ContactPage({ onCopySuccess, onRequestQuote }: ContactPageProps)
                     : 'bg-red-500/20 text-red-200 border border-red-400/30'
                 }`}
               >
-                {liveStatus.label} · {liveStatus.detail}
+                {liveStatus.label}
               </span>
             </div>
 
             <h1
               className="hero-reveal hero-reveal-2 font-display font-extrabold tracking-tight leading-[1.06] text-white"
-              style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', textWrap: 'balance' }}
+              style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.2rem)', textWrap: 'balance' }}
             >
-              Visit Our Shop or Message Us Directly
+              Visit Us or Message Directly
             </h1>
-            <p className="hero-reveal hero-reveal-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
-              Walk into our Press Market counter near Clock Tower, Faisalabad for paper samples and
-              onsite orders, or reach us quickly by phone and WhatsApp.
+            <p className="hero-reveal hero-reveal-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-lg">
+              Visit 3, Press Market near Clock Tower, Faisalabad or message us on WhatsApp.
             </p>
           </div>
         </div>
@@ -238,22 +236,19 @@ export function ContactPage({ onCopySuccess, onRequestQuote }: ContactPageProps)
       </section>
 
       {/* 3. FORM + MAP & HOURS */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 py-11">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* Left: Contact Form */}
           <div
             onPointerMove={handleSpotlightMove}
             data-reveal=""
-            className="anim-card lg:col-span-6 bg-white border border-[#E5E9F0] rounded-2xl p-6 sm:p-8 shadow-[0_8px_24px_rgba(10,22,43,0.04)]"
+            className="anim-card lg:col-span-6 bg-white border border-[#E5E9F0] rounded-2xl p-6 sm:p-7 shadow-[0_8px_24px_rgba(10,22,43,0.04)]"
           >
-            <div className="relative z-10 mb-6">
+            <div className="relative z-10 mb-5">
               <h2 className="font-display font-extrabold text-2xl text-[#0A162B] tracking-tight">
                 Send Us a Message
               </h2>
               <span className="block w-10 h-[3px] bg-[#F5B81A] rounded-full mt-2" />
-              <p className="text-xs sm:text-sm text-slate-600 mt-2">
-                Share your print inquiry, urgent timeline, or bulk requirement and we will respond promptly.
-              </p>
             </div>
 
             {submittedRef ? (
@@ -470,11 +465,11 @@ export function ContactPage({ onCopySuccess, onRequestQuote }: ContactPageProps)
               onPointerMove={handleSpotlightMove}
               data-reveal=""
               style={{ transitionDelay: '150ms' }}
-              className="anim-card bg-white border border-[#E5E9F0] rounded-2xl p-6 shadow-[0_8px_24px_rgba(10,22,43,0.04)]"
+              className="anim-card bg-white border border-[#E5E9F0] rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(10,22,43,0.04)]"
             >
-              <div className="relative z-10 flex items-start justify-between gap-3 mb-4">
+              <div className="relative z-10 flex items-center justify-between gap-3 mb-3">
                 <div>
-                  <h3 className="font-display font-bold text-lg text-[#0A162B]">Opening Hours</h3>
+                  <h3 className="font-display font-bold text-base text-[#0A162B]">Opening Hours</h3>
                   <p className="text-xs text-slate-500">Pakistan Standard Time (PKT)</p>
                 </div>
                 <span
@@ -486,40 +481,23 @@ export function ContactPage({ onCopySuccess, onRequestQuote }: ContactPageProps)
                 </span>
               </div>
 
-              <ul className="relative z-10 divide-y divide-[#F0F3F7] text-sm">
-                {OPENING_HOURS.map((entry) => {
-                  const isToday = entry.dayIndex === liveStatus.currentDayIndex;
-                  return (
-                    <li
-                      key={entry.day}
-                      className={`flex items-center justify-between py-2 ${
-                        isToday ? 'font-bold text-[#0A162B]' : 'text-slate-600'
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <span>{entry.day}</span>
-                        {isToday && (
-                          <span className="text-[11px] font-semibold text-amber-700">Today</span>
-                        )}
-                      </span>
-                      <span
-                        className={`tabular-nums text-xs sm:text-sm ${
-                          entry.isClosed ? 'text-red-600 font-semibold' : ''
-                        }`}
-                      >
-                        {entry.hours}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="relative z-10 rounded-xl bg-[#F3F5F8] border border-[#E4E9F1] p-3.5 space-y-1.5 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[#0A162B]">Saturday – Thursday</span>
+                  <span className="font-bold text-[#0A162B] tabular-nums">10:00 AM – 10:00 PM</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-500">Friday</span>
+                  <span className="font-semibold text-red-600">Closed</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 4. QUICK FAQ ACCORDION */}
-      <section className="bg-[#FAFBFD] border-t border-[#E6EAF0] py-14">
+      <section className="bg-[#FAFBFD] border-t border-[#E6EAF0] py-11">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8" data-reveal="">
             <div>
