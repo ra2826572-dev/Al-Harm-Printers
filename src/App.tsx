@@ -50,7 +50,6 @@ import { AboutPage } from './components/AboutPage';
 import { OffersPage } from './components/OffersPage';
 import { ContactPage } from './components/ContactPage';
 import {
-  HomeContactSection,
   PrintingServicesSection,
   ServiceDetailsModal,
   ShowcaseService,
@@ -548,7 +547,6 @@ export default function App() {
             onRequestQuote={(svc) => openQuoteFor(svc ?? 'digital-printing')}
             onExploreProducts={() => scrollTo('products')}
             onOpenStudio={() => setStudioOpen(true)}
-            onCopySuccess={showToast}
           />
         ) : activePage === 'offers' ? (
           <OffersPage
@@ -1105,9 +1103,6 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* 12. CONTACT & LOCATION (Phone, WhatsApp, Address & Interactive Map) */}
-        <HomeContactSection onNotify={showToast} />
         </>
         )}
       </main>
@@ -1200,10 +1195,10 @@ export default function App() {
                   <MapPin className="w-4 h-4 text-[#F5B81A] shrink-0 mt-0.5" />
                   <button
                     type="button"
-                    onClick={() => openShopInfo('overview')}
+                    onClick={() => goToPage('contact')}
                     className="text-left hover:text-white leading-snug"
                   >
-                    {BUSINESS.addressLine1}, Faisalabad
+                    View Shop Location
                   </button>
                 </li>
                 <li className="flex items-center gap-2">

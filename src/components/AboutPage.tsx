@@ -1,30 +1,20 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  Check,
   CheckCircle2,
-  Copy,
-  Facebook,
-  MapPin,
-  MessageCircle,
-  Navigation,
   Star,
 } from 'lucide-react';
 import {
   BUSINESS,
   SERVICES,
   ServiceId,
-  buildWhatsAppUrl,
-  getLiveShopStatus,
 } from '../data/storeData';
-import { FaisalabadMiniMap } from './PrintVisuals';
 import { handleSpotlightMove } from '../utils/motion';
 
 interface AboutPageProps {
   onRequestQuote: (serviceId?: ServiceId) => void;
   onExploreProducts: () => void;
   onOpenStudio: () => void;
-  onCopySuccess: (msg: string) => void;
 }
 
 const SERVICE_BADGE_ICONS: Record<ServiceId, string> = {
@@ -53,22 +43,8 @@ export function AboutPage({
   onRequestQuote,
   onExploreProducts,
   onOpenStudio,
-  onCopySuccess,
 }: AboutPageProps) {
-  const [copied, setCopied] = useState(false);
   const [flippedCardId, setFlippedCardId] = useState<ServiceId | null>(null);
-  const liveStatus = getLiveShopStatus();
-
-  const handleCopyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText(BUSINESS.fullAddress);
-      setCopied(true);
-      onCopySuccess('Address copied to clipboard');
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      onCopySuccess(BUSINESS.fullAddress);
-    }
-  };
 
   return (
     <div className="bg-white">
@@ -123,15 +99,13 @@ export function AboutPage({
                 Request a Quote
                 <ArrowRight className="arrow-nudge w-4 h-4" />
               </button>
-              <a
-                href={BUSINESS.directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={onExploreProducts}
                 className="group inline-flex items-center gap-2 px-6 py-3 rounded-md border border-white/35 bg-white/5 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 hover:border-[#F5B81A] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap"
               >
-                <Navigation className="w-3.5 h-3.5 text-[#F5B81A] transition-transform duration-200 group-hover:scale-110" />
-                Get Directions
-              </a>
+                Browse Products
+              </button>
             </div>
           </div>
         </div>
@@ -382,80 +356,6 @@ export function AboutPage({
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. COMPACT VISIT & HOURS SECTION */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 py-11">
-        <div
-          onPointerMove={handleSpotlightMove}
-          data-reveal=""
-          className="anim-card bg-white border border-[#E5E9F0] rounded-2xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
-        >
-          <div className="relative z-10 lg:col-span-7">
-            <FaisalabadMiniMap />
-          </div>
-
-          <div className="relative z-10 lg:col-span-5 space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display font-extrabold text-xl text-[#0A162B]">Visit Our Shop</h2>
-              <span
-                className={`text-xs font-bold px-2.5 py-1 rounded-md ${
-                  liveStatus.isOpen ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'
-                }`}
-              >
-                {liveStatus.label}
-              </span>
-            </div>
-
-            <div className="space-y-1.5 text-sm">
-              <p className="font-semibold text-[#0A162B] inline-flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#F5B81A] shrink-0 mt-0.5" />
-                <span>{BUSINESS.fullAddress}</span>
-              </p>
-              <p className="text-xs text-slate-600 pl-6">
-                Sat–Thu: 10 AM – 10 PM · <span className="text-red-600 font-semibold">Fri Closed</span>
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <a
-                href={BUSINESS.directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-sheen inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0A162B] text-white text-xs font-bold hover:bg-[#162747] hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <Navigation className="w-4 h-4 text-[#F5B81A]" />
-                Directions
-              </a>
-              <a
-                href={buildWhatsAppUrl('Hello Al Harm Printers! I would like to visit your shop or request printing.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-sheen inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F5B81A] text-[#0A162B] text-xs font-bold hover:bg-[#E0A30C] hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp
-              </a>
-              <button
-                type="button"
-                onClick={handleCopyAddress}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-[#E4E9F1] text-slate-700 text-xs font-semibold hover:border-[#F5B81A] hover:-translate-y-0.5 transition-all duration-200"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied' : 'Copy'}
-              </button>
-              <a
-                href={BUSINESS.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0A162B] ml-1"
-              >
-                <Facebook className="w-3.5 h-3.5 text-[#F5B81A]" />
-                Facebook
-              </a>
-            </div>
           </div>
         </div>
       </section>
