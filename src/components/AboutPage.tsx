@@ -26,6 +26,7 @@ import {
   getLiveShopStatus,
 } from '../data/storeData';
 import { FaisalabadMiniMap } from './PrintVisuals';
+import { handleSpotlightMove } from '../utils/motion';
 
 interface AboutPageProps {
   onRequestQuote: (serviceId?: ServiceId) => void;
@@ -148,38 +149,38 @@ export function AboutPage({
 
         <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 pt-14 pb-24 sm:pt-16 sm:pb-28">
           <div className="max-w-2xl space-y-5">
-            <p className="text-xs font-semibold text-[#F5B81A] tracking-wide">
+            <p className="hero-reveal hero-reveal-1 text-xs font-semibold text-[#F5B81A] tracking-wide">
               About Al Harm Printers · Press Market, Faisalabad
             </p>
             <h1
-              className="font-display font-extrabold tracking-tight leading-[1.06] text-white"
+              className="hero-reveal hero-reveal-2 font-display font-extrabold tracking-tight leading-[1.06] text-white"
               style={{ fontSize: 'clamp(2.25rem, 4vw, 3.45rem)', textWrap: 'balance' }}
             >
               Precision Digital Printing Built on Local Trust
             </h1>
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+            <p className="hero-reveal hero-reveal-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
               Located in the heart of Faisalabad&apos;s Press Market near Clock Tower, Al Harm Printers
               delivers sharp, dependable printing for businesses, retailers, offices, and events — backed
               by a <strong className="text-[#F5B81A] tabular-nums">5.0-star rating</strong> across{' '}
               <strong className="text-white tabular-nums">161 reviews</strong>.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="hero-reveal hero-reveal-4 flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => onRequestQuote('digital-printing')}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] transition-colors whitespace-nowrap"
+                className="btn-sheen group inline-flex items-center gap-2 px-7 py-3 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(245,184,26,0.3)] active:translate-y-0 transition-all duration-200 whitespace-nowrap"
               >
                 Request a Quote
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="arrow-nudge w-4 h-4" />
               </button>
               <a
                 href={BUSINESS.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-white/35 bg-white/5 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 transition-colors whitespace-nowrap"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-md border border-white/35 bg-white/5 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 hover:border-[#F5B81A] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap"
               >
-                <Navigation className="w-3.5 h-3.5 text-[#F5B81A]" />
+                <Navigation className="w-3.5 h-3.5 text-[#F5B81A] transition-transform duration-200 group-hover:scale-110" />
                 Get Directions
               </a>
             </div>
@@ -188,10 +189,10 @@ export function AboutPage({
       </section>
 
       {/* 2. FLOATING 4-FACT STRIP */}
-      <section className="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 -mt-12">
+      <section className="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 -mt-12" data-reveal="">
         <div className="bg-white rounded-2xl shadow-[0_14px_38px_rgba(10,22,43,0.09)] border border-[#E6EAF0] p-5 sm:p-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 lg:divide-x lg:divide-[#ECEFF4]">
-            <div className="lg:px-4 first:lg:pl-2">
+            <div className="lg:px-4 first:lg:pl-2 transition-transform duration-200 hover:-translate-y-0.5">
               <p className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B] tabular-nums inline-flex items-center gap-1.5">
                 5.0
                 <Star className="w-5 h-5 fill-[#F5B81A] text-[#F5B81A]" />
@@ -200,7 +201,7 @@ export function AboutPage({
               <p className="text-[11px] text-slate-400">Google business listing</p>
             </div>
 
-            <div className="lg:px-6">
+            <div className="lg:px-6 transition-transform duration-200 hover:-translate-y-0.5">
               <p className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B] tabular-nums">
                 {BUSINESS.reviewCount}
               </p>
@@ -208,7 +209,7 @@ export function AboutPage({
               <p className="text-[11px] text-slate-400">Local Faisalabad clients</p>
             </div>
 
-            <div className="lg:px-6">
+            <div className="lg:px-6 transition-transform duration-200 hover:-translate-y-0.5">
               <p className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B] tabular-nums">
                 6 Days
               </p>
@@ -216,7 +217,7 @@ export function AboutPage({
               <p className="text-[11px] text-red-600 font-medium">Closed on Fridays</p>
             </div>
 
-            <div className="lg:px-6">
+            <div className="lg:px-6 transition-transform duration-200 hover:-translate-y-0.5">
               <p className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B]">
                 Onsite
               </p>
@@ -230,7 +231,7 @@ export function AboutPage({
       {/* 3. WHO WE ARE & PRINT PHILOSOPHY */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-6 flex flex-col justify-between gap-6" data-reveal="">
             <div className="space-y-4">
               <div>
                 <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B] tracking-tight">
@@ -253,9 +254,9 @@ export function AboutPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-[#E4E9F1]">
               {COMMITMENTS.map((item) => (
-                <div key={item.title} className="space-y-1">
+                <div key={item.title} className="group space-y-1 transition-transform duration-200 hover:translate-x-1">
                   <h3 className="font-display font-bold text-sm text-[#0A162B] flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#D99B06] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#D99B06] shrink-0 transition-transform duration-200 group-hover:scale-110" />
                     {item.title}
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed pl-6">{item.desc}</p>
@@ -264,10 +265,15 @@ export function AboutPage({
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-[#F3F5F8] border border-[#E5E9F0] rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-5">
-            <div className="space-y-5">
+          <div
+            onPointerMove={handleSpotlightMove}
+            data-reveal=""
+            style={{ transitionDelay: '90ms' }}
+            className="anim-card lg:col-span-6 bg-[#F3F5F8] border border-[#E5E9F0] rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-5"
+          >
+            <div className="relative z-10 space-y-5">
               {/* Crisp Studio Editorial Banner — blends CMYK ink splash seamlessly on pure white */}
-              <div className="preserve-light relative bg-white rounded-xl border border-[#E5E9F0] dark:border-white/15 overflow-hidden shadow-[0_6px_20px_rgba(10,22,43,0.06)] h-40 sm:h-44 flex items-center">
+              <div className="preserve-light group relative bg-white rounded-xl border border-[#E5E9F0] dark:border-white/15 overflow-hidden shadow-[0_6px_20px_rgba(10,22,43,0.06)] h-40 sm:h-44 flex items-center">
                 <div className="relative z-10 pl-5 sm:pl-6 pr-2 max-w-[58%] space-y-1.5">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B47D00]">
                     Our Craft
@@ -283,11 +289,11 @@ export function AboutPage({
                   </div>
                 </div>
 
-                <div className="absolute inset-y-0 right-0 w-[56%] sm:w-[54%] pointer-events-none select-none">
+                <div className="absolute inset-y-0 right-0 w-[56%] sm:w-[54%] pointer-events-none select-none overflow-hidden">
                   <img
                     src="/assets/images/why_choose_ink_ultra.jpg"
                     alt="Vibrant cyan, magenta, yellow and black printing ink pots splash"
-                    className="w-full h-full object-cover object-[68%_32%] block"
+                    className="w-full h-full object-cover object-[68%_32%] block transition-transform duration-500 ease-out group-hover:scale-105"
                     style={{
                       WebkitMaskImage:
                         'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 18%, black 38%)',
@@ -308,9 +314,9 @@ export function AboutPage({
                 {CRAFT_STEPS.map((step) => (
                   <li
                     key={step.num}
-                    className="flex items-start gap-3.5 rounded-xl bg-white border border-[#E5E9F0] px-4 py-3"
+                    className="group/step flex items-start gap-3.5 rounded-xl bg-white border border-[#E5E9F0] px-4 py-3 hover:-translate-y-0.5 hover:border-[#F5B81A] transition-all duration-200"
                   >
-                    <span className="w-8 h-8 rounded-lg bg-[#FFF8E6] border border-[#F5B81A]/40 text-[#B47D00] dark:text-[#F5B81A] font-display font-extrabold text-xs flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+                    <span className="w-8 h-8 rounded-lg bg-[#FFF8E6] border border-[#F5B81A]/40 text-[#B47D00] dark:text-[#F5B81A] font-display font-extrabold text-xs flex items-center justify-center shrink-0 tabular-nums mt-0.5 transition-all duration-200 group-hover/step:bg-[#F5B81A] group-hover/step:text-[#0A162B] group-hover/step:scale-105">
                       {step.num}
                     </span>
                     <div className="min-w-0 space-y-0.5">
@@ -324,19 +330,19 @@ export function AboutPage({
               </ol>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-[#DFE5EE]">
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-[#DFE5EE]">
               <button
                 type="button"
                 onClick={onOpenStudio}
-                className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-[#F5B81A] text-[#0A162B] text-xs font-display font-extrabold uppercase tracking-wide hover:bg-[#E0A30C] shadow-[0_6px_18px_rgba(245,184,26,0.25)] transition-colors whitespace-nowrap"
+                className="btn-sheen group inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-[#F5B81A] text-[#0A162B] text-xs font-display font-extrabold uppercase tracking-wide hover:bg-[#E0A30C] hover:-translate-y-0.5 shadow-[0_6px_18px_rgba(245,184,26,0.25)] transition-all duration-200 whitespace-nowrap"
               >
                 Try Online Card Studio
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="arrow-nudge w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={onExploreProducts}
-                className="inline-flex items-center justify-center py-3 px-4 rounded-lg bg-white border border-slate-300 dark:border-white/25 text-[#0A162B] text-xs font-display font-bold uppercase tracking-wide hover:border-[#F5B81A] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center py-3 px-4 rounded-lg bg-white border border-slate-300 dark:border-white/25 text-[#0A162B] text-xs font-display font-bold uppercase tracking-wide hover:border-[#F5B81A] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
               >
                 Browse Print Catalog
               </button>
@@ -348,7 +354,7 @@ export function AboutPage({
       {/* 4. CORE CAPABILITIES */}
       <section className="bg-[#FAFBFD] border-y border-[#E6EAF0] py-14">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9" data-reveal="">
             <div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B] tracking-tight">
                 What We Print
@@ -361,14 +367,14 @@ export function AboutPage({
             <button
               type="button"
               onClick={() => onRequestQuote('digital-printing')}
-              className="self-start sm:self-auto text-xs font-display font-bold uppercase tracking-wide text-[#0A162B] hover:text-[#D99B06] inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="group self-start sm:self-auto text-xs font-display font-bold uppercase tracking-wide text-[#0A162B] hover:text-[#D99B06] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
             >
               Get Custom Quote
-              <ArrowRight className="w-4 h-4 text-[#F5B81A]" />
+              <ArrowRight className="arrow-nudge w-4 h-4 text-[#F5B81A]" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal="">
             {SERVICES.map((svc, idx) => {
               const isFlipped = flippedCardId === svc.id;
               return (
@@ -484,8 +490,12 @@ export function AboutPage({
       {/* 5. VERIFIED RATING OVERVIEW (No fabricated quotes) */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-4 bg-[#0A162B] text-white rounded-2xl p-7 flex flex-col justify-between gap-5">
-            <div className="space-y-2">
+          <div
+            onPointerMove={handleSpotlightMove}
+            data-reveal=""
+            className="anim-card lg:col-span-4 bg-[#0A162B] text-white rounded-2xl p-7 flex flex-col justify-between gap-5"
+          >
+            <div className="relative z-10 space-y-2">
               <p className="text-xs font-bold uppercase tracking-wider text-[#F5B81A]">
                 Customer Rating
               </p>
@@ -514,7 +524,7 @@ export function AboutPage({
               href={BUSINESS.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] transition-colors"
+              className="btn-sheen relative z-10 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] hover:-translate-y-0.5 transition-all duration-200"
             >
               View on Google Maps
               <ExternalLink className="w-3.5 h-3.5" />
@@ -522,18 +532,21 @@ export function AboutPage({
           </div>
 
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {RATING_PILLARS.map((pillar) => {
+            {RATING_PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.title}
-                  className="bg-[#F3F5F8] border border-[#E5E9F0] rounded-2xl p-6 flex flex-col justify-between gap-3"
+                  onPointerMove={handleSpotlightMove}
+                  data-reveal=""
+                  style={{ transitionDelay: `${(idx + 1) * 70}ms` }}
+                  className="anim-card group bg-[#F3F5F8] border border-[#E5E9F0] rounded-2xl p-6 flex flex-col justify-between gap-3"
                 >
-                  <span className="w-10 h-10 rounded-lg bg-white border border-[#E4E9F1] flex items-center justify-center text-[#0A162B]">
+                  <span className="relative z-10 w-10 h-10 rounded-lg bg-white border border-[#E4E9F1] flex items-center justify-center text-[#0A162B] transition-all duration-200 group-hover:scale-110 group-hover:border-[#F5B81A] group-hover:bg-[#FFF8E6]">
                     <Icon className="w-5 h-5" />
                   </span>
-                  <div className="space-y-1.5">
-                    <h3 className="font-display font-bold text-base text-[#0A162B]">{pillar.title}</h3>
+                  <div className="relative z-10 space-y-1.5">
+                    <h3 className="font-display font-bold text-base text-[#0A162B] group-hover:text-[#B47D00] transition-colors">{pillar.title}</h3>
                     <p className="text-xs text-slate-600 leading-relaxed">{pillar.desc}</p>
                   </div>
                 </div>
@@ -545,7 +558,7 @@ export function AboutPage({
 
       {/* 6. LOCATION, MAP & FULL OPENING HOURS */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pb-14">
-        <div className="mb-8">
+        <div className="mb-8" data-reveal="">
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B] tracking-tight">
             Visit Our Press Market Shop
           </h2>
@@ -554,80 +567,91 @@ export function AboutPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Map + Contact Details */}
-          <div className="lg:col-span-7 bg-white border border-[#E5E9F0] rounded-2xl p-6 flex flex-col justify-between gap-5">
-            <FaisalabadMiniMap />
+          <div
+            onPointerMove={handleSpotlightMove}
+            data-reveal=""
+            className="anim-card lg:col-span-7 bg-white border border-[#E5E9F0] rounded-2xl p-6 flex flex-col justify-between gap-5"
+          >
+            <div className="relative z-10 flex flex-col justify-between gap-5 flex-1">
+              <FaisalabadMiniMap />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
-              <div className="space-y-1">
-                <p className="text-xs font-semibold text-slate-500">Address</p>
-                <p className="font-semibold text-[#0A162B] leading-snug">
-                  {BUSINESS.addressLine1}
-                  <br />
-                  {BUSINESS.addressLine2}
-                </p>
-                <p className="text-xs text-slate-500 tabular-nums">Plus Code: {BUSINESS.plusCode}</p>
-              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-slate-500">Address</p>
+                  <p className="font-semibold text-[#0A162B] leading-snug">
+                    {BUSINESS.addressLine1}
+                    <br />
+                    {BUSINESS.addressLine2}
+                  </p>
+                  <p className="text-xs text-slate-500 tabular-nums">Plus Code: {BUSINESS.plusCode}</p>
+                </div>
 
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-slate-500">Direct Contact</p>
-                <a
-                  href={BUSINESS.phoneHref}
-                  className="block font-bold text-[#0A162B] hover:text-[#D99B06] tabular-nums"
-                >
-                  {BUSINESS.phoneDisplay}
-                </a>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold text-slate-500">Direct Contact</p>
                   <a
-                    href={BUSINESS.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#0A162B] font-medium"
+                    href={BUSINESS.phoneHref}
+                    className="block font-bold text-[#0A162B] hover:text-[#D99B06] tabular-nums transition-colors"
                   >
-                    <Facebook className="w-3.5 h-3.5 text-[#F5B81A]" />
-                    facebook.com
+                    {BUSINESS.phoneDisplay}
                   </a>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Store className="w-3.5 h-3.5 text-[#F5B81A]" />
-                    Onsite services
-                  </span>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                    <a
+                      href={BUSINESS.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:text-[#0A162B] font-medium transition-colors"
+                    >
+                      <Facebook className="w-3.5 h-3.5 text-[#F5B81A]" />
+                      facebook.com
+                    </a>
+                    <span aria-hidden="true" className="text-slate-300">·</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Store className="w-3.5 h-3.5 text-[#F5B81A]" />
+                      Onsite services
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex flex-wrap gap-2.5 pt-3 border-t border-[#F0F3F7]">
-              <a
-                href={BUSINESS.directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0A162B] text-white text-xs font-bold hover:bg-[#162747] transition-colors"
-              >
-                <Navigation className="w-4 h-4 text-[#F5B81A]" />
-                Get Directions
-              </a>
-              <a
-                href={buildWhatsAppUrl('Hello Al Harm Printers! I would like to visit your shop or request printing.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F5B81A] text-[#0A162B] text-xs font-bold hover:bg-[#E0A30C] transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp Us
-              </a>
-              <button
-                type="button"
-                onClick={handleCopyAddress}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#E4E9F1] text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Address Copied' : 'Copy Address'}
-              </button>
+              <div className="flex flex-wrap gap-2.5 pt-3 border-t border-[#F0F3F7]">
+                <a
+                  href={BUSINESS.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-sheen inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0A162B] text-white text-xs font-bold hover:bg-[#162747] hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  <Navigation className="w-4 h-4 text-[#F5B81A]" />
+                  Get Directions
+                </a>
+                <a
+                  href={buildWhatsAppUrl('Hello Al Harm Printers! I would like to visit your shop or request printing.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-sheen inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F5B81A] text-[#0A162B] text-xs font-bold hover:bg-[#E0A30C] hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp Us
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyAddress}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#E4E9F1] text-slate-700 text-xs font-semibold hover:bg-slate-50 hover:border-[#F5B81A] hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? 'Address Copied' : 'Copy Address'}
+                </button>
+              </div>
             </div>
           </div>
 
           {/* Full Opening Hours Card */}
-          <div className="lg:col-span-5 bg-white border border-[#E5E9F0] rounded-2xl p-6 flex flex-col justify-between gap-4">
-            <div className="space-y-4">
+          <div
+            onPointerMove={handleSpotlightMove}
+            data-reveal=""
+            style={{ transitionDelay: '80ms' }}
+            className="anim-card lg:col-span-5 bg-white border border-[#E5E9F0] rounded-2xl p-6 flex flex-col justify-between gap-4"
+          >
+            <div className="relative z-10 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="font-display font-bold text-lg text-[#0A162B]">Opening Hours</h3>
@@ -671,7 +695,7 @@ export function AboutPage({
               </ul>
             </div>
 
-            <div className="rounded-xl bg-[#F3F5F8] border border-[#E4E9F1] p-4 flex items-center justify-between gap-3">
+            <div className="relative z-10 rounded-xl bg-[#F3F5F8] border border-[#E4E9F1] p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <Clock className="w-5 h-5 text-[#F5B81A] shrink-0" />
                 <div className="min-w-0">
@@ -681,7 +705,7 @@ export function AboutPage({
               </div>
               <a
                 href={BUSINESS.phoneHref}
-                className="px-3.5 py-2 rounded-lg bg-[#0A162B] text-white text-xs font-bold hover:bg-[#162747] transition-colors shrink-0 inline-flex items-center gap-1.5"
+                className="btn-sheen px-3.5 py-2 rounded-lg bg-[#0A162B] text-white text-xs font-bold hover:bg-[#162747] hover:-translate-y-0.5 transition-all duration-200 shrink-0 inline-flex items-center gap-1.5"
               >
                 <Phone className="w-3.5 h-3.5 text-[#F5B81A]" />
                 Call
@@ -692,9 +716,12 @@ export function AboutPage({
       </section>
 
       {/* 7. CLOSING CTA STRIP */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pb-8">
-        <div className="rounded-2xl bg-[#0A162B] text-white px-6 py-8 sm:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-xl">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pb-8" data-reveal="">
+        <div
+          onPointerMove={handleSpotlightMove}
+          className="anim-card rounded-2xl bg-[#0A162B] text-white px-6 py-8 sm:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+        >
+          <div className="relative z-10 space-y-1.5 max-w-xl">
             <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white">
               Ready to Start Your Next Print Run?
             </h2>
@@ -702,18 +729,18 @@ export function AboutPage({
               Share your file on WhatsApp, request a quote online, or visit our counter at 3, Press Market, Faisalabad.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => onRequestQuote('digital-printing')}
-              className="px-6 py-3 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] transition-colors whitespace-nowrap"
+              className="btn-sheen px-6 py-3 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
             >
               Get a Quote
             </button>
             <button
               type="button"
               onClick={onExploreProducts}
-              className="px-6 py-3 rounded-md border border-white/30 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 transition-colors whitespace-nowrap"
+              className="px-6 py-3 rounded-md border border-white/30 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 hover:border-[#F5B81A] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
             >
               View Products
             </button>

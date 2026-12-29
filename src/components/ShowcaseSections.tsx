@@ -27,6 +27,7 @@ import {
   getLiveShopStatus,
 } from '../data/storeData';
 import { FaisalabadMiniMap } from './PrintVisuals';
+import { handleCardTiltMove, handleSpotlightMove, resetCardTilt } from '../utils/motion';
 
 export interface ShowcaseService {
   id: string;
@@ -241,7 +242,7 @@ interface PrintingServicesSectionProps {
 export function PrintingServicesSection({ onViewDetails, onGetQuote }: PrintingServicesSectionProps) {
   return (
     <section id="all-printing-services" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-[#D99B06] mb-1">
             Full-Service Press Floor
@@ -259,28 +260,32 @@ export function PrintingServicesSection({ onViewDetails, onGetQuote }: PrintingS
         <button
           type="button"
           onClick={() => onGetQuote('digital-printing')}
-          className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A162B] text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-[#162747] transition-colors whitespace-nowrap"
+          className="btn-sheen self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A162B] text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-[#162747] whitespace-nowrap"
         >
           Custom Quote
-          <ArrowRight className="w-3.5 h-3.5 text-[#F5B81A]" />
+          <ArrowRight className="w-3.5 h-3.5 text-[#F5B81A] arrow-nudge" />
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {SHOWCASE_SERVICES.map((svc) => (
+        {SHOWCASE_SERVICES.map((svc, idx) => (
           <article
             key={svc.id}
-            className="group bg-white border border-[#E5E9F0] rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_4px_16px_rgba(10,22,43,0.04)] hover:shadow-[0_14px_30px_rgba(10,22,43,0.09)] transition-all duration-200"
+            data-reveal
+            style={{ '--reveal-delay': `${(idx % 4) * 65}ms` } as React.CSSProperties}
+            onPointerMove={(e) => handleCardTiltMove(e, 3)}
+            onPointerLeave={resetCardTilt}
+            className="anim-card group bg-white border border-[#E5E9F0] rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_4px_16px_rgba(10,22,43,0.04)]"
           >
-            <div>
+            <div className="relative z-10">
               {/* Preserved Original User-Provided Image (full frame, zero crop, eager load) */}
               <div className="relative aspect-square w-full bg-white dark:bg-[#0D192E] border-b border-[#F0F3F7] overflow-hidden flex items-center justify-center p-2">
                 <img
                   src={svc.image}
                   alt={svc.imageAlt}
-                  className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.03] rounded-lg"
+                  className="w-full h-full object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.06] rounded-lg"
                 />
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#07132B]/90 backdrop-blur-sm text-white text-[10px] font-bold tracking-wide shadow-sm">
+                <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#07132B]/90 backdrop-blur-sm text-white text-[10px] font-bold tracking-wide shadow-sm transition-transform duration-200 group-hover:translate-x-0.5">
                   {svc.category}
                 </span>
               </div>
@@ -292,7 +297,7 @@ export function PrintingServicesSection({ onViewDetails, onGetQuote }: PrintingS
                     {svc.turnaround}
                   </span>
                 </div>
-                <h3 className="font-display font-extrabold text-[15px] text-[#0A162B] leading-snug">
+                <h3 className="font-display font-extrabold text-[15px] text-[#0A162B] group-hover:text-[#D99B06] transition-colors leading-snug">
                   {svc.title}
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">{svc.shortDesc}</p>
@@ -300,12 +305,12 @@ export function PrintingServicesSection({ onViewDetails, onGetQuote }: PrintingS
             </div>
 
             {/* 3 Functional Action Buttons per Service */}
-            <div className="p-4 pt-2 space-y-2">
+            <div className="relative z-10 p-4 pt-2 space-y-2">
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => onViewDetails(svc)}
-                  className="py-2 px-2 rounded-lg border border-[#DFE5EE] text-[#0A162B] text-[11px] font-bold hover:border-[#F5B81A] transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap"
+                  className="py-2 px-2 rounded-lg border border-[#DFE5EE] text-[#0A162B] text-[11px] font-bold hover:border-[#F5B81A] hover:-translate-y-0.5 transition-all duration-150 inline-flex items-center justify-center gap-1 whitespace-nowrap"
                 >
                   <Eye className="w-3.5 h-3.5 text-[#D99B06]" />
                   View Details
@@ -313,7 +318,7 @@ export function PrintingServicesSection({ onViewDetails, onGetQuote }: PrintingS
                 <button
                   type="button"
                   onClick={() => onGetQuote(svc.quoteServiceId)}
-                  className="py-2 px-2 rounded-lg bg-[#0A162B] text-white text-[11px] font-bold hover:bg-[#162747] transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap"
+                  className="py-2 px-2 rounded-lg bg-[#0A162B] text-white text-[11px] font-bold hover:bg-[#162747] hover:-translate-y-0.5 transition-all duration-150 inline-flex items-center justify-center gap-1 whitespace-nowrap"
                 >
                   <FileText className="w-3.5 h-3.5 text-[#F5B81A]" />
                   Get a Quote
@@ -326,7 +331,7 @@ export function PrintingServicesSection({ onViewDetails, onGetQuote }: PrintingS
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2 px-3 rounded-lg bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-[11px] uppercase tracking-wide hover:bg-[#E0A30C] transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                className="btn-sheen w-full py-2 px-3 rounded-lg bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-[11px] uppercase tracking-wide hover:bg-[#E0A30C] inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 Order on WhatsApp
@@ -910,7 +915,7 @@ export function HomeContactSection({ onNotify }: { onNotify: (msg: string) => vo
 
   return (
     <section id="home-contact" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-14">
-      <div className="mb-8">
+      <div data-reveal className="mb-8">
         <p className="text-xs font-bold uppercase tracking-wider text-[#D99B06] mb-1">
           Visit or Call Us
         </p>
@@ -922,9 +927,15 @@ export function HomeContactSection({ onNotify }: { onNotify: (msg: string) => vo
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left: Real Google Map */}
-        <div className="lg:col-span-7 bg-white border border-[#E5E9F0] rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-[0_8px_24px_rgba(10,22,43,0.04)]">
-          <FaisalabadMiniMap />
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div
+          data-reveal
+          onPointerMove={handleSpotlightMove}
+          className="anim-card lg:col-span-7 bg-white border border-[#E5E9F0] rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-[0_8px_24px_rgba(10,22,43,0.04)]"
+        >
+          <div className="relative z-10">
+            <FaisalabadMiniMap />
+          </div>
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
             <div className="flex items-start gap-2.5 min-w-0">
               <MapPin className="w-4 h-4 text-[#F5B81A] shrink-0 mt-0.5" />
               <div className="min-w-0">
@@ -937,7 +948,7 @@ export function HomeContactSection({ onNotify }: { onNotify: (msg: string) => vo
             <button
               type="button"
               onClick={handleCopyAddress}
-              className="px-3.5 py-2 rounded-lg border border-[#E4E9F1] text-xs font-bold text-[#0A162B] hover:border-[#F5B81A] inline-flex items-center gap-1.5 shrink-0"
+              className="px-3.5 py-2 rounded-lg border border-[#E4E9F1] text-xs font-bold text-[#0A162B] hover:border-[#F5B81A] hover:-translate-y-0.5 transition-all duration-150 inline-flex items-center gap-1.5 shrink-0"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#F5B81A]" />}
               {copied ? 'Copied' : 'Copy Address'}
@@ -946,8 +957,13 @@ export function HomeContactSection({ onNotify }: { onNotify: (msg: string) => vo
         </div>
 
         {/* Right: Contact Actions & Hours */}
-        <div className="lg:col-span-5 bg-white border border-[#E5E9F0] rounded-2xl p-6 flex flex-col justify-between gap-5 shadow-[0_8px_24px_rgba(10,22,43,0.04)]">
-          <div className="space-y-4">
+        <div
+          data-reveal
+          style={{ '--reveal-delay': '100ms' } as React.CSSProperties}
+          onPointerMove={handleSpotlightMove}
+          className="anim-card lg:col-span-5 bg-white border border-[#E5E9F0] rounded-2xl p-6 flex flex-col justify-between gap-5 shadow-[0_8px_24px_rgba(10,22,43,0.04)]"
+        >
+          <div className="relative z-10 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-display font-bold text-lg text-[#0A162B]">Direct Contact</h3>
               <span
@@ -962,7 +978,7 @@ export function HomeContactSection({ onNotify }: { onNotify: (msg: string) => vo
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <a
                 href={BUSINESS.phoneHref}
-                className="py-2.5 px-3.5 rounded-lg bg-[#0A162B] text-white text-xs font-bold hover:bg-[#162747] transition-colors inline-flex items-center justify-center gap-2 tabular-nums"
+                className="btn-sheen py-2.5 px-3.5 rounded-lg bg-[#0A162B] text-white text-xs font-bold hover:bg-[#162747] inline-flex items-center justify-center gap-2 tabular-nums"
               >
                 <Phone className="w-4 h-4 text-[#F5B81A]" />
                 {BUSINESS.phoneDisplay}
@@ -971,7 +987,7 @@ export function HomeContactSection({ onNotify }: { onNotify: (msg: string) => vo
                 href={buildWhatsAppUrl('Hello Al Harm Printers! I would like to discuss a printing job.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-2.5 px-3.5 rounded-lg bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] transition-colors inline-flex items-center justify-center gap-1.5"
+                className="btn-sheen py-2.5 px-3.5 rounded-lg bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] inline-flex items-center justify-center gap-1.5"
               >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp

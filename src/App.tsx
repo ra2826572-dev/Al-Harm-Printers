@@ -58,6 +58,7 @@ import {
   ServiceDetailsModal,
   ShowcaseService,
 } from './components/ShowcaseSections';
+import { handleSpotlightMove, useScrollReveals } from './utils/motion';
 
 const SERVICE_ICON_IMAGES: Record<ServiceId, string> = {
   'business-printing': '/assets/images/svc_business_ultra.jpg',
@@ -130,6 +131,8 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [liveStatus, setLiveStatus] = useState(() => getLiveShopStatus());
   const navRef = useRef<HTMLDivElement>(null);
+
+  useScrollReveals(activePage);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -324,7 +327,9 @@ export default function App() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
-                  activePage === 'home' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
+                  activePage === 'home'
+                    ? 'text-[#F5B81A] hover:text-[#D99B06]'
+                    : 'nav-link-anim hover:text-[#F5B81A]'
                 }`}
               >
                 HOME
@@ -336,7 +341,9 @@ export default function App() {
                 type="button"
                 onClick={goToAbout}
                 className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
-                  activePage === 'about' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
+                  activePage === 'about'
+                    ? 'text-[#F5B81A] hover:text-[#D99B06]'
+                    : 'nav-link-anim hover:text-[#F5B81A]'
                 }`}
               >
                 ABOUT US
@@ -350,13 +357,17 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setOpenDropdown((v) => (v === 'products' ? null : 'products'))}
-                  className="inline-flex items-center gap-1 hover:text-[#F5B81A] transition-colors whitespace-nowrap shrink-0"
+                  className="nav-link-anim py-2 inline-flex items-center gap-1 hover:text-[#F5B81A] transition-colors whitespace-nowrap shrink-0"
                 >
                   PRODUCTS
-                  <ChevronDown className="w-3.5 h-3.5" />
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      openDropdown === 'products' ? 'rotate-180' : ''
+                    }`}
+                  />
                 </button>
                 {openDropdown === 'products' && (
-                  <div className="absolute left-0 top-full mt-3 w-60 bg-white rounded-xl border border-[#E4E9F1] shadow-xl py-2 z-50">
+                  <div className="absolute left-0 top-full mt-3 w-60 bg-white rounded-xl border border-[#E4E9F1] shadow-xl py-2 z-50 animate-modal-in">
                     {PRODUCTS.map((prod) => (
                       <button
                         key={prod.id}
@@ -365,7 +376,7 @@ export default function App() {
                           setOpenDropdown(null);
                           setConfiguringProduct(prod);
                         }}
-                        className="w-full text-left px-4 py-2 text-xs hover:bg-[#F3F5F8] transition-colors flex items-center justify-between"
+                        className="w-full text-left px-4 py-2 text-xs hover:bg-[#F3F5F8] hover:pl-5 transition-all duration-150 flex items-center justify-between"
                       >
                         <span className="font-bold text-[#0A162B]">{prod.name}</span>
                         <span className="text-[11px] font-semibold text-slate-500 tabular-nums">
@@ -380,7 +391,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setStudioOpen(true)}
-                className="hover:text-[#F5B81A] transition-colors whitespace-nowrap shrink-0"
+                className="nav-link-anim py-2 hover:text-[#F5B81A] transition-colors whitespace-nowrap shrink-0"
               >
                 DESIGN ONLINE
               </button>
@@ -388,7 +399,9 @@ export default function App() {
                 type="button"
                 onClick={() => goToPage('offers')}
                 className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
-                  activePage === 'offers' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
+                  activePage === 'offers'
+                    ? 'text-[#F5B81A] hover:text-[#D99B06]'
+                    : 'nav-link-anim hover:text-[#F5B81A]'
                 }`}
               >
                 OFFERS
@@ -400,7 +413,9 @@ export default function App() {
                 type="button"
                 onClick={() => goToPage('contact')}
                 className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
-                  activePage === 'contact' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
+                  activePage === 'contact'
+                    ? 'text-[#F5B81A] hover:text-[#D99B06]'
+                    : 'nav-link-anim hover:text-[#F5B81A]'
                 }`}
               >
                 CONTACT US
@@ -574,7 +589,7 @@ export default function App() {
               {/* Left Copy Block */}
               <div className="lg:col-span-6 space-y-5 text-white">
                 <h1
-                  className="font-display font-extrabold uppercase tracking-tight leading-[1.02]"
+                  className="hero-reveal hero-reveal-1 font-display font-extrabold uppercase tracking-tight leading-[1.02]"
                   style={{ fontSize: 'clamp(2.4rem, 4.3vw, 3.85rem)' }}
                 >
                   <span className="block text-white text-[0.64em] tracking-[0.015em] mb-1">
@@ -584,14 +599,14 @@ export default function App() {
                   <span className="block text-white">INTO REALITY</span>
                 </h1>
 
-                <p className="text-sm sm:text-[16px] text-slate-200 leading-relaxed max-w-md">
+                <p className="hero-reveal hero-reveal-2 text-sm sm:text-[16px] text-slate-200 leading-relaxed max-w-md">
                   High quality printing services for business, personal &amp; promotional needs.
                 </p>
 
                 {/* Exact 3 horizontal trust points */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
-                  <div className="flex items-start gap-2.5">
-                    <Award className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5" strokeWidth={1.7} />
+                <div className="hero-reveal hero-reveal-3 grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                  <div className="group flex items-start gap-2.5 transition-transform duration-200 hover:-translate-y-0.5">
+                    <Award className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" strokeWidth={1.7} />
                     <div>
                       <p className="text-[11px] font-bold tracking-wide uppercase text-white leading-tight">
                         PREMIUM QUALITY
@@ -601,8 +616,8 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-2.5">
-                    <Truck className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5" strokeWidth={1.7} />
+                  <div className="group flex items-start gap-2.5 transition-transform duration-200 hover:-translate-y-0.5">
+                    <Truck className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:translate-x-0.5" strokeWidth={1.7} />
                     <div>
                       <p className="text-[11px] font-bold tracking-wide uppercase text-white leading-tight">
                         FAST DELIVERY
@@ -612,8 +627,8 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-2.5">
-                    <Tag className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5" strokeWidth={1.7} />
+                  <div className="group flex items-start gap-2.5 transition-transform duration-200 hover:-translate-y-0.5">
+                    <Tag className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6" strokeWidth={1.7} />
                     <div>
                       <p className="text-[11px] font-bold tracking-wide uppercase text-white leading-tight">
                         BEST PRICES
@@ -626,19 +641,19 @@ export default function App() {
                 </div>
 
                 {/* Exact 2 Hero Buttons */}
-                <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <div className="hero-reveal hero-reveal-4 flex flex-wrap items-center gap-3.5 pt-2">
                   <button
                     type="button"
                     onClick={() => scrollTo('products')}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] transition-colors whitespace-nowrap min-w-[162px]"
+                    className="btn-sheen inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] hover:shadow-[0_10px_24px_rgba(245,184,26,0.35)] whitespace-nowrap min-w-[162px]"
                   >
                     ORDER NOW
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 arrow-nudge" />
                   </button>
                   <button
                     type="button"
                     onClick={() => openQuoteFor('digital-printing')}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md border border-white/45 bg-[#051025]/55 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 transition-colors whitespace-nowrap min-w-[162px]"
+                    className="btn-sheen inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md border border-white/45 bg-[#051025]/55 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/15 hover:border-[#F5B81A]/80 whitespace-nowrap min-w-[162px]"
                   >
                     GET A QUOTE
                   </button>
@@ -652,7 +667,7 @@ export default function App() {
                   alt="Commercial digital printing press with vibrant CMYK ink splashes"
                   className="w-full h-auto object-cover block"
                 />
-                <div className="absolute bottom-3 right-3 w-[82px] h-[82px] rounded-full bg-[#07132B]/92 backdrop-blur-sm border-2 border-[#F5B81A] flex flex-col items-center justify-center text-center shadow-xl leading-none">
+                <div className="anim-float-badge absolute bottom-3 right-3 w-[82px] h-[82px] rounded-full bg-[#07132B]/92 backdrop-blur-sm border-2 border-[#F5B81A] flex flex-col items-center justify-center text-center shadow-xl leading-none">
                   <span className="text-[8px] font-bold uppercase tracking-wider text-slate-200">UP TO</span>
                   <span className="font-display font-extrabold text-[22px] text-[#F5B81A] my-0.5 tabular-nums">30%</span>
                   <span className="text-[9px] font-extrabold uppercase tracking-wider text-white">OFF</span>
@@ -662,7 +677,7 @@ export default function App() {
           </div>
 
           {/* Crisp Vector Desktop "UP TO 30% OFF" Badge */}
-          <div className="hidden lg:flex absolute right-8 xl:right-12 bottom-16 z-10 w-[114px] h-[114px] rounded-full bg-[#07132B]/92 backdrop-blur-sm border-2 border-[#F5B81A] shadow-[0_14px_34px_rgba(0,0,0,0.45)] flex-col items-center justify-center text-center leading-none select-none pointer-events-none">
+          <div className="anim-float-badge hidden lg:flex absolute right-8 xl:right-12 bottom-16 z-10 w-[114px] h-[114px] rounded-full bg-[#07132B]/92 backdrop-blur-sm border-2 border-[#F5B81A] shadow-[0_14px_34px_rgba(0,0,0,0.45)] flex-col items-center justify-center text-center leading-none select-none hover:scale-105 hover:shadow-[0_0_28px_rgba(245,184,26,0.42)]">
             <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-200">
               UP TO
             </span>
@@ -677,7 +692,10 @@ export default function App() {
 
         {/* 3. EXACT FLOATING 7-ITEM SERVICES BAR (Hugging hero bottom edge) */}
         <section id="services" className="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 -mt-8 sm:-mt-10">
-          <div className="bg-white rounded-2xl shadow-[0_14px_38px_rgba(10,22,43,0.10)] border border-[#E6EAF0] px-2.5 py-2.5 sm:px-3 sm:py-3">
+          <div
+            data-reveal
+            className="bg-white rounded-2xl shadow-[0_14px_38px_rgba(10,22,43,0.10)] border border-[#E6EAF0] px-2.5 py-2.5 sm:px-3 sm:py-3"
+          >
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[repeat(6,1fr)_136px] items-stretch divide-y sm:divide-y-0 divide-[#E8ECF2]">
               {SERVICES.map((service, idx) => {
                 const iconSrc = SERVICE_ICON_IMAGES[service.id];
@@ -687,12 +705,12 @@ export default function App() {
                     key={service.id}
                     type="button"
                     onClick={() => handleSelectServiceTile(service.id)}
-                    className={`group flex flex-col items-center justify-start text-center px-3 py-3 sm:py-3.5 transition-colors rounded-xl lg:rounded-none ${
+                    className={`group flex flex-col items-center justify-start text-center px-3 py-3 sm:py-3.5 transition-all duration-200 hover:-translate-y-1 rounded-xl lg:rounded-none ${
                       idx < SERVICES.length - 1 ? 'lg:border-r lg:border-[#E8ECF2]' : ''
                     }`}
                   >
                     <span
-                      className={`svc-icon-disc w-[72px] h-[72px] rounded-full flex items-center justify-center mb-2 transition-transform duration-200 group-hover:scale-105 ${
+                      className={`svc-icon-disc w-[72px] h-[72px] rounded-full flex items-center justify-center mb-2 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-[0_10px_22px_rgba(245,184,26,0.22)] ${
                         isActive ? 'ring-2 ring-[#F5B81A] bg-white' : ''
                       }`}
                     >
@@ -702,7 +720,7 @@ export default function App() {
                         className="w-[72px] h-[72px] object-contain mix-blend-multiply select-none"
                       />
                     </span>
-                    <span className="font-display font-extrabold text-[11.5px] uppercase tracking-[0.01em] text-[#0A162B] leading-tight">
+                    <span className="font-display font-extrabold text-[11.5px] uppercase tracking-[0.01em] text-[#0A162B] group-hover:text-[#D99B06] transition-colors leading-tight">
                       {service.title}
                     </span>
                     <span className="text-[11px] text-[#4B5563] mt-1 leading-[1.3] max-w-[138px]">
@@ -720,9 +738,9 @@ export default function App() {
                     setActiveServiceId(null);
                     setShowAllServicesPanel((v) => !v);
                   }}
-                  className="w-full rounded-xl bg-[#050E22] text-white hover:bg-[#102042] transition-colors flex flex-row lg:flex-col items-center justify-center gap-2.5 px-4 py-4 shadow-[0_6px_16px_rgba(5,14,34,0.18)]"
+                  className="btn-sheen group w-full rounded-xl bg-[#050E22] text-white hover:bg-[#102042] flex flex-row lg:flex-col items-center justify-center gap-2.5 px-4 py-4 shadow-[0_6px_16px_rgba(5,14,34,0.18)]"
                 >
-                  <LayoutGrid className="w-8 h-8 text-white" strokeWidth={1.6} />
+                  <LayoutGrid className="w-8 h-8 text-white transition-transform duration-300 group-hover:rotate-90 group-hover:text-[#F5B81A]" strokeWidth={1.6} />
                   <span className="font-display font-bold text-[12px] uppercase tracking-[0.03em] leading-[1.25] text-center">
                     VIEW ALL
                     <br className="hidden lg:block" /> SERVICES
@@ -803,7 +821,7 @@ export default function App() {
 
         {/* 5. EXACT 6-COLUMN POPULAR PRODUCTS ROW */}
         <section id="products" className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-12 pb-8">
-          <div className="flex items-center justify-between gap-4 mb-5">
+          <div data-reveal className="flex items-center justify-between gap-4 mb-5">
             <div>
               <h2 className="font-display font-extrabold text-lg sm:text-xl uppercase tracking-tight text-[#0A162B]">
                 POPULAR PRODUCTS
@@ -813,26 +831,26 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowFilters((v) => !v)}
-              className="inline-flex items-center gap-1.5 font-display font-bold text-[11px] uppercase tracking-wide text-[#0A162B] hover:text-[#D99B06] transition-colors whitespace-nowrap"
+              className="group inline-flex items-center gap-1.5 font-display font-bold text-[11px] uppercase tracking-wide text-[#0A162B] hover:text-[#D99B06] transition-colors whitespace-nowrap"
             >
               {showFilters ? 'HIDE FILTERS' : 'VIEW ALL PRODUCTS'}
-              <ArrowRight className="w-3.5 h-3.5 text-[#F5B81A]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#F5B81A] arrow-nudge" />
             </button>
           </div>
 
           {/* Toggleable Filter & Search Bar (hidden on initial load to keep exact screenshot purity) */}
           {(showFilters || searchOpen || searchQuery) && (
-            <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F3F5F8] p-3 rounded-xl border border-[#E4E9F1]">
+            <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F3F5F8] p-3 rounded-xl border border-[#E4E9F1] animate-modal-in">
               <div className="flex flex-wrap items-center gap-1.5">
                 {CATEGORY_TABS.map((tab) => (
                   <button
                     key={tab.id}
                     type="button"
                     onClick={() => setSelectedCategory(tab.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
                       selectedCategory === tab.id
-                        ? 'bg-[#0A162B] text-white'
-                        : 'bg-white text-slate-600 hover:text-[#0A162B]'
+                        ? 'bg-[#0A162B] text-white shadow-sm'
+                        : 'bg-white text-slate-600 hover:text-[#0A162B] hover:-translate-y-0.5'
                     }`}
                   >
                     {tab.label}
@@ -861,19 +879,22 @@ export default function App() {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="mt-3 px-4 py-2 rounded-md bg-[#0A162B] text-white text-xs font-bold"
+                className="btn-sheen mt-3 px-4 py-2 rounded-md bg-[#0A162B] text-white text-xs font-bold"
               >
                 Show All 6 Products
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {filteredProducts.map((product) => (
+              {filteredProducts.map((product, idx) => (
                 <article
                   key={product.id}
-                  className="group bg-white border border-[#E5E9F0] rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_2px_10px_rgba(10,22,43,0.03)] hover:shadow-[0_12px_24px_rgba(10,22,43,0.09)] transition-all duration-200"
+                  data-reveal
+                  style={{ '--reveal-delay': `${idx * 55}ms` } as React.CSSProperties}
+                  onPointerMove={handleSpotlightMove}
+                  className="anim-card group bg-white border border-[#E5E9F0] rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_2px_10px_rgba(10,22,43,0.03)]"
                 >
-                  <div>
+                  <div className="relative z-10">
                     <button
                       type="button"
                       onClick={() => setConfiguringProduct(product)}
@@ -884,7 +905,7 @@ export default function App() {
                     </button>
 
                     <div className="pt-3 px-3 space-y-0.5">
-                      <h3 className="font-display font-bold text-[13.5px] text-[#0A162B] leading-tight truncate">
+                      <h3 className="font-display font-bold text-[13.5px] text-[#0A162B] group-hover:text-[#D99B06] transition-colors leading-tight truncate">
                         {product.name}
                       </h3>
                       <p className="text-[11px] text-slate-500 leading-tight truncate">
@@ -893,7 +914,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="pt-2.5 pb-3 px-3 space-y-2.5">
+                  <div className="relative z-10 pt-2.5 pb-3 px-3 space-y-2.5">
                     <div className="flex items-center justify-between gap-1">
                       <div className="flex items-baseline gap-1 min-w-0">
                         <span className="font-display font-extrabold text-[12.5px] text-[#0A162B] tabular-nums whitespace-nowrap">
@@ -903,7 +924,7 @@ export default function App() {
                           {formatPKR(product.compareAtPrice)}
                         </span>
                       </div>
-                      <span className="px-1.5 py-0.5 rounded bg-[#FFD74B] text-[#0A162B] text-[9px] font-extrabold leading-none tabular-nums whitespace-nowrap shrink-0">
+                      <span className="px-1.5 py-0.5 rounded bg-[#FFD74B] text-[#0A162B] text-[9px] font-extrabold leading-none tabular-nums whitespace-nowrap shrink-0 transition-transform duration-200 group-hover:scale-105">
                         {product.discountPercent}% OFF
                       </span>
                     </div>
@@ -919,7 +940,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => quickAddProduct(product)}
-                        className="px-2.5 border-l border-[#F2C94C] text-[#0A162B] hover:bg-[#F5B81A] transition-colors flex items-center justify-center shrink-0"
+                        className="px-2.5 border-l border-[#F2C94C] text-[#0A162B] hover:bg-[#F5B81A] transition-all duration-200 active:scale-90 flex items-center justify-center shrink-0"
                         aria-label={`Add ${product.name} to cart`}
                       >
                         <ShoppingCart className="w-3.5 h-3.5" />
@@ -934,11 +955,14 @@ export default function App() {
 
         {/* 6. EXACT DARK NAVY SPECIAL OFFER STRIP */}
         <section id="offers" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-4">
-          <div className="bg-[#0A162B] text-white rounded-xl px-5 py-6 sm:px-7">
+          <div
+            data-reveal
+            className="bg-[#0A162B] text-white rounded-xl px-5 py-6 sm:px-7 border border-[#1E3152]/80 shadow-[0_14px_34px_rgba(10,22,43,0.14)]"
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 items-center lg:divide-x lg:divide-white/15">
               {/* Offer Callout */}
-              <div className="flex items-start gap-3 lg:pr-4">
-                <Gift className="w-10 h-10 text-[#F5B81A] shrink-0" strokeWidth={1.6} />
+              <div className="group flex items-start gap-3 lg:pr-4">
+                <Gift className="w-10 h-10 text-[#F5B81A] shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" strokeWidth={1.6} />
                 <div className="space-y-1">
                   <p className="text-[10px] font-bold tracking-wider uppercase text-slate-300">
                     SPECIAL OFFER
@@ -952,16 +976,16 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => goToPage('offers')}
-                    className="mt-1.5 inline-flex items-center gap-1 px-3 py-1 rounded bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-[10px] uppercase tracking-wide hover:bg-[#E0A30C] transition-colors whitespace-nowrap"
+                    className="btn-sheen mt-1.5 inline-flex items-center gap-1 px-3 py-1 rounded bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-[10px] uppercase tracking-wide hover:bg-[#E0A30C] whitespace-nowrap"
                   >
                     EXPLORE OFFERS
-                    <ArrowRight className="w-3 h-3" />
+                    <ArrowRight className="w-3 h-3 arrow-nudge" />
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 lg:pl-5">
-                <PenTool className="w-7 h-7 text-[#F5B81A] shrink-0" strokeWidth={1.6} />
+              <div className="group flex items-center gap-3 lg:pl-5 transition-transform duration-200 hover:-translate-y-0.5">
+                <PenTool className="w-7 h-7 text-[#F5B81A] shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-12" strokeWidth={1.6} />
                 <div>
                   <h3 className="font-display font-bold text-xs uppercase text-white leading-tight">
                     FREE DESIGN SUPPORT
@@ -972,8 +996,8 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 lg:pl-5">
-                <Truck className="w-7 h-7 text-[#F5B81A] shrink-0" strokeWidth={1.6} />
+              <div className="group flex items-center gap-3 lg:pl-5 transition-transform duration-200 hover:-translate-y-0.5">
+                <Truck className="w-7 h-7 text-[#F5B81A] shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:translate-x-1" strokeWidth={1.6} />
                 <div>
                   <h3 className="font-display font-bold text-xs uppercase text-white leading-tight">
                     FREE DELIVERY
@@ -984,8 +1008,8 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 lg:pl-5">
-                <ShieldCheck className="w-7 h-7 text-[#F5B81A] shrink-0" strokeWidth={1.6} />
+              <div className="group flex items-center gap-3 lg:pl-5 transition-transform duration-200 hover:-translate-y-0.5">
+                <ShieldCheck className="w-7 h-7 text-[#F5B81A] shrink-0 transition-transform duration-200 group-hover:scale-110" strokeWidth={1.6} />
                 <div>
                   <h3 className="font-display font-bold text-xs uppercase text-white leading-tight">
                     100% QUALITY
@@ -996,8 +1020,8 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 lg:pl-5">
-                <Clock className="w-7 h-7 text-[#F5B81A] shrink-0" strokeWidth={1.6} />
+              <div className="group flex items-center gap-3 lg:pl-5 transition-transform duration-200 hover:-translate-y-0.5">
+                <Clock className="w-7 h-7 text-[#F5B81A] shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12" strokeWidth={1.6} />
                 <div>
                   <h3 className="font-display font-bold text-xs uppercase text-white leading-tight">
                     ON TIME DELIVERY
@@ -1015,27 +1039,32 @@ export default function App() {
         <section id="how-it-works" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Left: How It Works */}
-            <div className="lg:col-span-7 flex flex-col justify-center py-2">
+            <div data-reveal className="lg:col-span-7 flex flex-col justify-center py-2">
               <h2 className="font-display font-extrabold text-lg sm:text-xl uppercase tracking-tight text-[#0A162B] mb-7">
                 HOW IT WORKS
               </h2>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 items-start">
                 {HOW_IT_WORKS_ITEMS.map((step, idx) => (
-                  <div key={step.num} className="relative flex flex-col items-center text-center">
-                    <div className="w-12 h-12 rounded-full bg-[#0A162B] text-white font-display font-extrabold text-lg flex items-center justify-center ring-4 ring-[#F1F4F8] mb-3 tabular-nums">
+                  <div
+                    key={step.num}
+                    data-reveal
+                    style={{ '--reveal-delay': `${idx * 80}ms` } as React.CSSProperties}
+                    className="group relative flex flex-col items-center text-center cursor-default"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-[#0A162B] text-white font-display font-extrabold text-lg flex items-center justify-center ring-4 ring-[#F1F4F8] mb-3 tabular-nums transition-all duration-300 group-hover:bg-[#F5B81A] group-hover:text-[#0A162B] group-hover:ring-[#F5B81A]/30 group-hover:scale-110 group-hover:-translate-y-1">
                       {step.num}
                     </div>
                     {idx < HOW_IT_WORKS_ITEMS.length - 1 && (
                       <div
-                        className="hidden sm:flex items-center gap-0.5 absolute top-[20px] -right-4 text-slate-400"
+                        className="hidden sm:flex items-center gap-0.5 absolute top-[20px] -right-4 text-slate-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#F5B81A]"
                         aria-hidden="true"
                       >
-                        <span className="w-4 border-t border-dashed border-slate-400" />
+                        <span className="w-4 border-t border-dashed border-current" />
                         <ArrowRight className="w-3 h-3 -ml-1" />
                       </div>
                     )}
-                    <h3 className="font-display font-extrabold text-[11.5px] uppercase text-[#0A162B] leading-tight">
+                    <h3 className="font-display font-extrabold text-[11.5px] uppercase text-[#0A162B] group-hover:text-[#D99B06] transition-colors leading-tight">
                       {step.title}
                     </h3>
                     <p className="text-[11px] text-slate-500 mt-1 leading-snug max-w-[130px]">
@@ -1047,21 +1076,29 @@ export default function App() {
             </div>
 
             {/* Right: Why Choose Us Card */}
-            <div className="lg:col-span-5 bg-[#F2F4F8] rounded-2xl border border-[#E5E9F0] px-6 py-5 flex items-center justify-between gap-4 overflow-hidden">
+            <div
+              data-reveal
+              style={{ '--reveal-delay': '120ms' } as React.CSSProperties}
+              onPointerMove={handleSpotlightMove}
+              className="anim-card group lg:col-span-5 bg-[#F2F4F8] rounded-2xl border border-[#E5E9F0] px-6 py-5 flex items-center justify-between gap-4 overflow-hidden"
+            >
               <div className="space-y-3 z-10 min-w-0">
                 <h2 className="font-display font-extrabold text-lg uppercase tracking-tight text-[#0A162B]">
                   WHY CHOOSE US?
                 </h2>
                 <ul className="space-y-2 text-xs text-slate-700 font-medium">
                   {WHY_CHOOSE_ITEMS.map((item) => (
-                    <li key={item} className="flex items-center gap-2">
+                    <li
+                      key={item}
+                      className="flex items-center gap-2 transition-transform duration-200 hover:translate-x-1"
+                    >
                       <CheckCircle2 className="w-4 h-4 fill-[#0A162B] text-white shrink-0" />
                       <span className="leading-tight">{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="w-36 sm:w-44 shrink-0 -mr-4 -mb-4">
+              <div className="anim-ink-float w-36 sm:w-44 shrink-0 -mr-4 -mb-4 transition-transform duration-500 group-hover:scale-105">
                 <InkSplashVisual />
               </div>
             </div>
@@ -1106,7 +1143,7 @@ export default function App() {
                 />
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] transition-colors whitespace-nowrap shrink-0"
+                  className="btn-sheen px-6 py-2.5 bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] whitespace-nowrap shrink-0"
                 >
                   SUBSCRIBE
                 </button>
@@ -1136,7 +1173,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="w-7 h-7 rounded-full border border-white/25 hover:bg-[#F5B81A] hover:border-[#F5B81A] hover:text-[#0A162B] flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-full border border-white/25 hover:bg-[#F5B81A] hover:border-[#F5B81A] hover:text-[#0A162B] hover:-translate-y-0.5 hover:scale-110 flex items-center justify-center transition-all duration-200"
                 >
                   <Facebook className="w-3.5 h-3.5" />
                 </a>
@@ -1145,7 +1182,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="w-7 h-7 rounded-full border border-white/25 hover:bg-[#F5B81A] hover:border-[#F5B81A] hover:text-[#0A162B] flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-full border border-white/25 hover:bg-[#F5B81A] hover:border-[#F5B81A] hover:text-[#0A162B] hover:-translate-y-0.5 hover:scale-110 flex items-center justify-center transition-all duration-200"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                 </a>

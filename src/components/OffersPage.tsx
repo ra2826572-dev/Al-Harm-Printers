@@ -21,6 +21,7 @@ import {
   formatPKR,
 } from '../data/storeData';
 import { ProductVisual } from './PrintVisuals';
+import { handleCardTiltMove, handleSpotlightMove, resetCardTilt } from '../utils/motion';
 
 interface OffersPageProps {
   onConfigureProduct: (product: ProductItem) => void;
@@ -145,32 +146,32 @@ export function OffersPage({
 
         <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 pt-14 pb-24 sm:pt-16 sm:pb-28">
           <div className="max-w-2xl space-y-5">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F5B81A]">
+            <p className="hero-reveal hero-reveal-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F5B81A]">
               <Gift className="w-4 h-4" />
               Special Print Deals · Direct Press Market Rates
             </p>
             <h1
-              className="font-display font-extrabold tracking-tight leading-[1.06] text-white"
+              className="hero-reveal hero-reveal-2 font-display font-extrabold tracking-tight leading-[1.06] text-white"
               style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', textWrap: 'balance' }}
             >
               Save Up To <span className="text-[#F5B81A]">{maxDiscount}% Off</span> on Printing Essentials
             </h1>
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+            <p className="hero-reveal hero-reveal-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
               Lock in discounted PKR pricing on visiting cards, flyers, brochures, posters, flex
               banners, and value combo packs — printed fresh at 3, Press Market, Faisalabad.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="hero-reveal hero-reveal-4 flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => {
                   const el = document.getElementById('offers-combos');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] transition-colors whitespace-nowrap"
+                className="btn-sheen group inline-flex items-center gap-2 px-7 py-3 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(245,184,26,0.3)] active:translate-y-0 transition-all duration-200 whitespace-nowrap"
               >
                 Explore Combo Packs
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="arrow-nudge w-4 h-4" />
               </button>
               <a
                 href={buildWhatsAppUrl(
@@ -178,9 +179,9 @@ export function OffersPage({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-white/35 bg-white/5 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 transition-colors whitespace-nowrap"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-md border border-white/35 bg-white/5 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 hover:border-[#F5B81A] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4 text-[#F5B81A]" />
+                <MessageCircle className="w-4 h-4 text-[#F5B81A] transition-transform duration-200 group-hover:scale-110" />
                 WhatsApp Bulk Quote
               </a>
             </div>
@@ -189,25 +190,25 @@ export function OffersPage({
       </section>
 
       {/* 2. FLOATING 4-PERK STRIP */}
-      <section className="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 -mt-12">
+      <section className="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 -mt-12" data-reveal="">
         <div className="bg-white rounded-2xl shadow-[0_14px_38px_rgba(10,22,43,0.09)] border border-[#E6EAF0] p-5 sm:p-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-4 lg:divide-x lg:divide-[#ECEFF4]">
-            <div className="flex items-start gap-3 lg:px-3">
-              <Tag className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5" />
+            <div className="group flex items-start gap-3 lg:px-3 transition-transform duration-200 hover:-translate-y-0.5">
+              <Tag className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" />
               <div>
                 <p className="font-display font-extrabold text-sm text-[#0A162B]">Up to {maxDiscount}% Off</p>
                 <p className="text-xs text-slate-500 mt-0.5">Discounted base rates in PKR</p>
               </div>
             </div>
-            <div className="flex items-start gap-3 lg:px-4">
-              <PenTool className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5" />
+            <div className="group flex items-start gap-3 lg:px-4 transition-transform duration-200 hover:-translate-y-0.5">
+              <PenTool className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" />
               <div>
                 <p className="font-display font-extrabold text-sm text-[#0A162B]">Free File Check</p>
                 <p className="text-xs text-slate-500 mt-0.5">Pre-press review before printing</p>
               </div>
             </div>
-            <div className="flex items-start gap-3 lg:px-4">
-              <Truck className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5" />
+            <div className="group flex items-start gap-3 lg:px-4 transition-transform duration-200 hover:-translate-y-0.5">
+              <Truck className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:translate-x-0.5" />
               <div>
                 <p className="font-display font-extrabold text-sm text-[#0A162B]">Free Local Delivery</p>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -215,8 +216,8 @@ export function OffersPage({
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3 lg:px-4">
-              <Package className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5" />
+            <div className="group flex items-start gap-3 lg:px-4 transition-transform duration-200 hover:-translate-y-0.5">
+              <Package className="w-6 h-6 text-[#F5B81A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3" />
               <div>
                 <p className="font-display font-extrabold text-sm text-[#0A162B]">Bulk Offset Savings</p>
                 <p className="text-xs text-slate-500 mt-0.5">Extra trade discount on large runs</p>
@@ -228,7 +229,7 @@ export function OffersPage({
 
       {/* 3. VALUE COMBO BUNDLES */}
       <section id="offers-combos" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-14">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9" data-reveal="">
           <div>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B] tracking-tight">
               Ready-Made Combo Packs
@@ -241,26 +242,30 @@ export function OffersPage({
           <button
             type="button"
             onClick={() => onRequestQuote('offset-printing')}
-            className="self-start sm:self-auto text-xs font-display font-bold uppercase tracking-wide text-[#0A162B] hover:text-[#D99B06] inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="group self-start sm:self-auto text-xs font-display font-bold uppercase tracking-wide text-[#0A162B] hover:text-[#D99B06] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
             Need a Custom Bundle?
-            <ArrowRight className="w-4 h-4 text-[#F5B81A]" />
+            <ArrowRight className="arrow-nudge w-4 h-4 text-[#F5B81A]" />
           </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          {COMBO_OFFERS.map((combo) => {
+          {COMBO_OFFERS.map((combo, idx) => {
             const savings = combo.compareAt - combo.price;
             return (
               <div
                 key={combo.id}
-                className={`rounded-2xl p-7 flex flex-col justify-between gap-6 border transition-shadow ${
+                onPointerMove={(e) => handleCardTiltMove(e, 3)}
+                onPointerLeave={resetCardTilt}
+                data-reveal=""
+                style={{ transitionDelay: `${idx * 70}ms` }}
+                className={`anim-card rounded-2xl p-7 flex flex-col justify-between gap-6 border ${
                   combo.featured
                     ? 'bg-[#07132B] text-white border-[#F5B81A] shadow-[0_14px_34px_rgba(245,184,26,0.18)]'
-                    : 'bg-white border-[#E5E9F0] hover:shadow-[0_12px_28px_rgba(10,22,43,0.07)]'
+                    : 'bg-white border-[#E5E9F0]'
                 }`}
               >
-                <div className="space-y-4">
+                <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`text-[11px] font-bold uppercase tracking-wider ${
@@ -324,7 +329,7 @@ export function OffersPage({
                   </ul>
                 </div>
 
-                <div className="flex items-center gap-2.5 pt-2">
+                <div className="relative z-10 flex items-center gap-2.5 pt-2">
                   <button
                     type="button"
                     onClick={() =>
@@ -335,7 +340,7 @@ export function OffersPage({
                         unitPrice: combo.price,
                       })
                     }
-                    className={`flex-1 py-3 px-4 rounded-lg font-display font-extrabold text-xs uppercase tracking-wide transition-colors inline-flex items-center justify-center gap-2 ${
+                    className={`btn-sheen flex-1 py-3 px-4 rounded-lg font-display font-extrabold text-xs uppercase tracking-wide transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2 ${
                       combo.featured
                         ? 'bg-[#F5B81A] text-[#0A162B] hover:bg-[#E0A30C]'
                         : 'bg-[#0A162B] text-white hover:bg-[#162747]'
@@ -347,9 +352,9 @@ export function OffersPage({
                   <button
                     type="button"
                     onClick={() => onRequestQuote(combo.serviceId)}
-                    className={`py-3 px-4 rounded-lg text-xs font-bold border transition-colors whitespace-nowrap ${
+                    className={`py-3 px-4 rounded-lg text-xs font-bold border transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap ${
                       combo.featured
-                        ? 'border-white/25 text-white hover:bg-white/10'
+                        ? 'border-white/25 text-white hover:bg-white/10 hover:border-[#F5B81A]'
                         : 'border-[#CBD3DF] text-[#0A162B] hover:border-[#F5B81A]'
                     }`}
                   >
@@ -365,7 +370,7 @@ export function OffersPage({
       {/* 4. DISCOUNTED CATALOG ITEMS */}
       <section className="bg-[#FAFBFD] border-y border-[#E6EAF0] py-14">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8" data-reveal="">
             <div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A162B] tracking-tight">
                 All Discounted Products
@@ -379,10 +384,10 @@ export function OffersPage({
                   key={tab.id}
                   type="button"
                   onClick={() => setSelectedCategory(tab.id)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 ${
                     selectedCategory === tab.id
-                      ? 'bg-[#0A162B] text-white'
-                      : 'bg-white border border-[#E4E9F1] text-slate-600 hover:text-[#0A162B]'
+                      ? 'bg-[#0A162B] text-white shadow-sm'
+                      : 'bg-white border border-[#E4E9F1] text-slate-600 hover:text-[#0A162B] hover:border-[#F5B81A]'
                   }`}
                 >
                   {tab.label}
@@ -392,25 +397,28 @@ export function OffersPage({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {discountedProducts.map((product) => (
+            {discountedProducts.map((product, idx) => (
               <article
                 key={product.id}
-                className="group bg-white border border-[#E5E9F0] rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_4px_14px_rgba(10,22,43,0.03)] hover:shadow-[0_12px_28px_rgba(10,22,43,0.08)] transition-all"
+                onPointerMove={handleSpotlightMove}
+                data-reveal=""
+                style={{ transitionDelay: `${(idx % 3) * 65}ms` }}
+                className="anim-card group bg-white border border-[#E5E9F0] rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_4px_14px_rgba(10,22,43,0.03)]"
               >
-                <div>
+                <div className="relative z-10">
                   <button
                     type="button"
                     onClick={() => onConfigureProduct(product)}
-                    className="block w-full relative"
+                    className="block w-full relative overflow-hidden"
                   >
                     <ProductVisual type={product.visualType} />
-                    <span className="absolute top-3 right-3 px-2 py-1 rounded bg-[#FFD74B] text-[#0A162B] text-[10px] font-extrabold tabular-nums shadow-sm">
+                    <span className="absolute top-3 right-3 px-2 py-1 rounded bg-[#FFD74B] text-[#0A162B] text-[10px] font-extrabold tabular-nums shadow-sm transition-transform duration-200 group-hover:scale-105">
                       {product.discountPercent}% OFF
                     </span>
                   </button>
                   <div className="p-5 pb-3 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display font-bold text-base text-[#0A162B]">
+                      <h3 className="font-display font-bold text-base text-[#0A162B] group-hover:text-[#B47D00] transition-colors">
                         {product.name}
                       </h3>
                       <span className="text-[11px] font-semibold text-slate-500">
@@ -423,7 +431,7 @@ export function OffersPage({
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 pt-2 space-y-3">
+                <div className="relative z-10 px-5 pb-5 pt-2 space-y-3">
                   <div className="flex items-baseline gap-2">
                     <span className="font-display font-extrabold text-lg text-[#0A162B] tabular-nums">
                       {formatPKR(product.basePrice)}
@@ -444,7 +452,7 @@ export function OffersPage({
                     <button
                       type="button"
                       onClick={() => onQuickAddProduct(product)}
-                      className="px-3.5 border-l border-[#F2C94C] text-[#0A162B] hover:bg-[#F5B81A] transition-colors flex items-center justify-center"
+                      className="px-3.5 border-l border-[#F2C94C] text-[#0A162B] hover:bg-[#F5B81A] active:scale-95 transition-all flex items-center justify-center"
                       aria-label={`Add ${product.name} to cart`}
                     >
                       <ShoppingCart className="w-4 h-4" />
@@ -458,9 +466,12 @@ export function OffersPage({
       </section>
 
       {/* 5. BULK OFFSET QUOTE BANNER */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12">
-        <div className="rounded-2xl bg-[#0A162B] text-white px-6 py-8 sm:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-xl">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12" data-reveal="">
+        <div
+          onPointerMove={handleSpotlightMove}
+          className="anim-card rounded-2xl bg-[#0A162B] text-white px-6 py-8 sm:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+        >
+          <div className="relative z-10 space-y-1.5 max-w-xl">
             <p className="text-xs font-bold uppercase tracking-wider text-[#F5B81A]">
               Wholesale &amp; Trade Rates
             </p>
@@ -471,17 +482,17 @@ export function OffersPage({
               Send us your quantity and size for custom offset pricing directly from our Press Market floor.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => onRequestQuote('offset-printing')}
-              className="px-6 py-3 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] transition-colors whitespace-nowrap"
+              className="btn-sheen px-6 py-3 rounded-md bg-[#F5B81A] text-[#0A162B] font-display font-extrabold text-xs uppercase tracking-wide hover:bg-[#E0A30C] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
             >
               Get Bulk Quote
             </button>
             <a
               href={BUSINESS.phoneHref}
-              className="px-6 py-3 rounded-md border border-white/30 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 transition-colors whitespace-nowrap tabular-nums"
+              className="px-6 py-3 rounded-md border border-white/30 text-white font-display font-bold text-xs uppercase tracking-wide hover:bg-white/10 hover:border-[#F5B81A] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap tabular-nums"
             >
               Call {BUSINESS.phoneDisplay}
             </a>
