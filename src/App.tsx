@@ -53,9 +53,7 @@ import { AboutPage } from './components/AboutPage';
 import { OffersPage } from './components/OffersPage';
 import { ContactPage } from './components/ContactPage';
 import {
-  EnquirySection,
   HomeContactSection,
-  PortfolioSection,
   PrintingServicesSection,
   ServiceDetailsModal,
   ShowcaseService,
@@ -98,9 +96,9 @@ function loadInitialCart(): CartItem[] {
 
 function loadInitialTheme(): 'light' | 'dark' {
   try {
-    return localStorage.getItem('ahp_theme') === 'light' ? 'light' : 'dark';
+    return localStorage.getItem('ahp_theme') === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
@@ -302,144 +300,116 @@ export default function App() {
         className="sticky top-0 z-40 bg-white border-b border-[#EAECEF] shadow-[0_2px_10px_rgba(10,22,43,0.03)]"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-[76px] flex items-center justify-between gap-4">
-          {/* Left: Official Al Harm Printers Logo */}
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              setActivePage('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B81A] rounded-lg"
-            aria-label="Al Harm Printers Home"
-          >
-            <BrandMark />
-          </a>
-
-          {/* Center: 7 Single-Line Uppercase Links (Matching Screenshot) */}
-          <nav className="hidden lg:flex items-center gap-7 text-[12px] font-bold tracking-wide text-[#0A162B]">
-            <button
-              type="button"
-              onClick={() => {
+          <div className="flex items-center gap-6">
+            {/* Left: Official Al Harm Printers Logo */}
+            <a
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
                 setActivePage('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
-                activePage === 'home' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
-              }`}
+              className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B81A] rounded-lg"
+              aria-label="Al Harm Printers Home"
             >
-              HOME
-              {activePage === 'home' && (
-                <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#F5B81A] rounded-full" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={goToAbout}
-              className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
-                activePage === 'about' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
-              }`}
-            >
-              ABOUT US
-              {activePage === 'about' && (
-                <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#F5B81A] rounded-full" />
-              )}
-            </button>
+              <BrandMark />
+            </a>
 
-            {/* Services Dropdown */}
-            <div className="relative">
+            {/* Center: Single-Line Uppercase Links */}
+            <nav className="hidden lg:flex items-center gap-6 text-[12px] font-bold tracking-wide text-[#0A162B]">
               <button
                 type="button"
-                onClick={() => setOpenDropdown((v) => (v === 'services' ? null : 'services'))}
-                className="inline-flex items-center gap-1 hover:text-[#F5B81A] transition-colors whitespace-nowrap shrink-0"
+                onClick={() => {
+                  setActivePage('home');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
+                  activePage === 'home' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
+                }`}
               >
-                SERVICES
-                <ChevronDown className="w-3.5 h-3.5" />
+                HOME
+                {activePage === 'home' && (
+                  <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#F5B81A] rounded-full" />
+                )}
               </button>
-              {openDropdown === 'services' && (
-                <div className="absolute left-0 top-full mt-3 w-64 bg-white rounded-xl border border-[#E4E9F1] shadow-xl py-2 z-50">
-                  {SERVICES.map((svc) => (
-                    <button
-                      key={svc.id}
-                      type="button"
-                      onClick={() => {
-                        setOpenDropdown(null);
-                        handleSelectServiceTile(svc.id);
-                      }}
-                      className="w-full text-left px-4 py-2 text-xs hover:bg-[#F3F5F8] transition-colors flex flex-col"
-                    >
-                      <span className="font-bold text-[#0A162B]">{svc.title}</span>
-                      <span className="text-[11px] font-normal text-slate-500">{svc.turnaround}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Products Dropdown */}
-            <div className="relative">
               <button
                 type="button"
-                onClick={() => setOpenDropdown((v) => (v === 'products' ? null : 'products'))}
-                className="inline-flex items-center gap-1 hover:text-[#F5B81A] transition-colors whitespace-nowrap shrink-0"
+                onClick={goToAbout}
+                className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
+                  activePage === 'about' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
+                }`}
               >
-                PRODUCTS
-                <ChevronDown className="w-3.5 h-3.5" />
+                ABOUT US
+                {activePage === 'about' && (
+                  <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#F5B81A] rounded-full" />
+                )}
               </button>
-              {openDropdown === 'products' && (
-                <div className="absolute left-0 top-full mt-3 w-60 bg-white rounded-xl border border-[#E4E9F1] shadow-xl py-2 z-50">
-                  {PRODUCTS.map((prod) => (
-                    <button
-                      key={prod.id}
-                      type="button"
-                      onClick={() => {
-                        setOpenDropdown(null);
-                        setConfiguringProduct(prod);
-                      }}
-                      className="w-full text-left px-4 py-2 text-xs hover:bg-[#F3F5F8] transition-colors flex items-center justify-between"
-                    >
-                      <span className="font-bold text-[#0A162B]">{prod.name}</span>
-                      <span className="text-[11px] font-semibold text-slate-500 tabular-nums">
-                        {formatPKR(prod.basePrice)}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
 
-            <button
-              type="button"
-              onClick={() => setStudioOpen(true)}
-              className="hover:text-[#F5B81A] transition-colors whitespace-nowrap shrink-0"
-            >
-              DESIGN ONLINE
-            </button>
-            <button
-              type="button"
-              onClick={() => goToPage('offers')}
-              className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
-                activePage === 'offers' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
-              }`}
-            >
-              OFFERS
-              {activePage === 'offers' && (
-                <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#F5B81A] rounded-full" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => goToPage('contact')}
-              className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
-                activePage === 'contact' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
-              }`}
-            >
-              CONTACT US
-              {activePage === 'contact' && (
-                <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#F5B81A] rounded-full" />
-              )}
-            </button>
-          </nav>
+              {/* Products Dropdown */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setOpenDropdown((v) => (v === 'products' ? null : 'products'))}
+                  className="inline-flex items-center gap-1 hover:text-[#F5B81A] transition-colors whitespace-nowrap shrink-0"
+                >
+                  PRODUCTS
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+                {openDropdown === 'products' && (
+                  <div className="absolute left-0 top-full mt-3 w-60 bg-white rounded-xl border border-[#E4E9F1] shadow-xl py-2 z-50">
+                    {PRODUCTS.map((prod) => (
+                      <button
+                        key={prod.id}
+                        type="button"
+                        onClick={() => {
+                          setOpenDropdown(null);
+                          setConfiguringProduct(prod);
+                        }}
+                        className="w-full text-left px-4 py-2 text-xs hover:bg-[#F3F5F8] transition-colors flex items-center justify-between"
+                      >
+                        <span className="font-bold text-[#0A162B]">{prod.name}</span>
+                        <span className="text-[11px] font-semibold text-slate-500 tabular-nums">
+                          {formatPKR(prod.basePrice)}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setStudioOpen(true)}
+                className="hover:text-[#F5B81A] transition-colors whitespace-nowrap shrink-0"
+              >
+                DESIGN ONLINE
+              </button>
+              <button
+                type="button"
+                onClick={() => goToPage('offers')}
+                className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
+                  activePage === 'offers' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
+                }`}
+              >
+                OFFERS
+                {activePage === 'offers' && (
+                  <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#F5B81A] rounded-full" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => goToPage('contact')}
+                className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
+                  activePage === 'contact' ? 'text-[#F5B81A] hover:text-[#D99B06]' : 'hover:text-[#F5B81A]'
+                }`}
+              >
+                CONTACT US
+                {activePage === 'contact' && (
+                  <span className="absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#F5B81A] rounded-full" />
+                )}
+              </button>
+            </nav>
+          </div>
 
           {/* Right: Minimal Action Icons (Search, Theme Toggle, Shop Info, Cart) */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
@@ -1097,12 +1067,6 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* 9. PREVIOUS WORK PORTFOLIO */}
-        <PortfolioSection onGetQuote={(svcId) => openQuoteFor(svcId)} />
-
-        {/* 10. CUSTOMER ENQUIRY FORM */}
-        <EnquirySection onNotify={showToast} />
 
         {/* 12. CONTACT & LOCATION (Phone, WhatsApp, Address & Interactive Map) */}
         <HomeContactSection onNotify={showToast} />
